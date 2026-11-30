@@ -69,6 +69,53 @@
       kiyomizu:{mode:'walking', minutes:32},
       shorinji:{mode:'transit', minutes:25}
     }
+  }, {
+    name: '真如堂（真正極樂寺）',
+    query: '真如堂 京都市左京区浄土寺真如町82',
+    website: 'https://shin-nyo-do.jp/info/',
+    photo: 'assets/places/shinnyodo.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:Shinnyodo,_Kyoto_-_Shinnyodo7781.jpg',
+    photoCredit: 'lumoplank，CC0；楓葉資料照',
+    alt: '真如堂參道的紅葉資料照',
+    hours: [9 * 60, 15 * 60 + 45],
+    details: '日間 09:00–16:00，15:45 截止受理。12/6–7 為寺方預定紅葉期，成人入山 ¥500；參觀本堂與庭園另 ¥500。',
+    note: '紅葉期間寺方不開放境內停車，請搭公共交通。從錦市場來回需回原停車場取車；安排 1 小時賞楓時，須重新調整當日其他景點。12/8 前往會延後梅田和還車。',
+    routes: {
+      nishiki:{mode:'transit', minutes:29},
+      kiyomizu:{mode:'transit', minutes:38},
+      shorinji:{mode:'transit', minutes:47}
+    }
+  }, {
+    name: '大德寺 黃梅院',
+    query: '大徳寺 黄梅院 京都市北区紫野大徳寺町83-1',
+    website: 'https://ja.kyoto.travel/event/single.php?event_id=8426',
+    photo: 'assets/places/obaiin.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:Obaiin_Daitokuji_(Kita-Ku_Kyoto)_SubTemple_hdsr_S5_14.jpg',
+    photoCredit: 'Hyppolyte de Saint-Rambert，CC BY 4.0；庭院資料照',
+    alt: '黃梅院庭院入口的資料照片，拍攝季節與楓況可能不同',
+    availableDates: ['12/06'],
+    hours: [10 * 60, 15 * 60 + 45],
+    details: '秋季特別公開至 12/6（日）止，10:00 開始、15:45 截止受理。成人 ¥1,000，只收現金。',
+    note: '適合西瓜、柏祥在北野天滿宮後前往。停留 1 小時與停車步行會壓縮後段清水寺參拜及 16:20 會合，須先調整；家偉白天在名古屋。',
+    parking: 'obaiin',
+    routes: {kitano:{mode:'driving', minutes:7}}
+  }, {
+    name: '龍安寺',
+    query: '龍安寺 京都市右京区龍安寺御陵下町13',
+    website: 'https://www.kyoto-kankou.or.jp/info_search/3455',
+    photo: 'assets/places/ryoanji.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:%E9%BE%8D%E5%AE%89%E5%AF%BA%E3%81%AE%E7%B4%85%E8%91%8901.jpg',
+    photoCredit: 'くろふね，CC BY-SA 4.0；楓葉資料照',
+    alt: '龍安寺楓葉與寺門的資料照片',
+    hours: [8 * 60 + 30, 16 * 60 + 30],
+    details: '12 月參觀時間 08:30–16:30；成人 ¥600。鏡容池周邊可賞楓，也可參觀石庭。',
+    note: '12/6 北野天滿宮後自駕約 6 分；停留 1 小時需調整清水寺會合前的時間。12/7 前往會壓縮貴船與鞍馬；12/8 從勝林寺搭車前往會延後梅田及還車。',
+    parking: 'ryoanji',
+    routes: {
+      kitano: {mode:'driving', minutes:6},
+      nishiki:{mode:'driving', minutes:27},
+      shorinji:{mode:'transit', minutes:56}
+    }
   }];
 
   function nearby(stops, timings, candidates = destinations, date = null) {

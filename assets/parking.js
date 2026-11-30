@@ -300,6 +300,46 @@ window.TRIP_PARKING = {
       }
     ]
   },
+  "obaiin": {
+    "note": "黃梅院在大德寺境內，停好車後步行前往；下列兩處均為附近計時車場。",
+    "source": "https://ja.kyoto.travel/event/single.php?event_id=8426",
+    "lots": [
+      {
+        "name": "タイムズ大徳寺前",
+        "query": "タイムズ大徳寺前 京都市北区紫野東野町22",
+        "rate": "每 40 分 ¥220，停車後 24 小時最高 ¥600。",
+        "note": "10 個車位，24 小時營業；費率以現場公告為準。",
+        "source": "https://times-info.net/P26-kyoto/C101/park-detail-BUK0045689/"
+      },
+      {
+        "name": "キョウテク 大徳寺前パーキング",
+        "query": "キョウテク 大徳寺前パーキング 京都市北区紫野上築山町24",
+        "rate": "08:00–20:00 每 30 分 ¥100，日間最高 ¥700；20:00–08:00 每 60 分 ¥100，夜間最高 ¥300。",
+        "note": "5 個車位，24 小時營業。",
+        "source": "https://kte.ne.jp/parking/%E5%A4%A7%E5%BE%B3%E5%AF%BA%E5%89%8D%E3%83%91%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0/"
+      }
+    ]
+  },
+  "ryoanji": {
+    "note": "先使用龍安寺參拜者停車場；若滿位，備選車場在嵐電龍安寺站南側，停車後須步行。",
+    "source": "https://www.kyoto-kankou.or.jp/info_search/3455",
+    "lots": [
+      {
+        "name": "龍安寺 参拝者駐車場",
+        "query": "龍安寺駐車場 京都市右京区龍安寺御陵下町13",
+        "rate": "石庭參拜者免費停車 1 小時；超時規定請詢問現場。",
+        "note": "限參拜者使用，參觀 1 小時需預留回車時間。",
+        "source": "https://www.kyoto-kankou.or.jp/info_search/3455"
+      },
+      {
+        "name": "三井のリパーク 龍安寺駅南",
+        "query": "三井のリパーク 龍安寺駅南 京都市右京区谷口園町5-10",
+        "rate": "每 40 分 ¥220；停車後 24 小時最高 ¥770，6 號車位最高 ¥550。",
+        "note": "在龍安寺站南側，往寺院須步行，請依現場車位編號確認上限。",
+        "source": "https://www.repark.jp/parking_user/time/result/detail/?park=REP0013360"
+      }
+    ]
+  },
   "rurikoin": {
     "note": "瑠璃光院沒有停車場，寺方建議搭大眾運輸。勿停附近便利商店顧客車位；以下為附近獨立收費車場，先確認空位與入口標價。",
     "source": "https://rurikoin.komyoji.com/",

@@ -62,6 +62,21 @@ test('任天堂大阪店及京都店依日期和同行路線顯示', () => {
   assert.equal(kyoto(names(2)), undefined);
 });
 
+test('賞楓景點依開放日期、分組與可到達時間顯示', () => {
+  const {nearby} = context.window.TRIP_OPTIONAL_PLACES;
+  const list = (n, group='friends') => {
+    const d = day(n);
+    const stops = group === 'jiawei' ? d.alternate.stops : d.stops;
+    return nearby(stops, schedule.calculate(d, group), undefined, d.date).map(item => item.destination.name);
+  };
+  const kyoto = list(3), nagoya = list(3, 'jiawei'), monday = list(4);
+  for (const place of ['真如堂（真正極樂寺）', '大德寺 黃梅院', '龍安寺']) assert.ok(kyoto.includes(place), place);
+  assert.ok(!nagoya.includes('大德寺 黃梅院'));
+  assert.ok(!monday.includes('大德寺 黃梅院'));
+  assert.ok(monday.includes('真如堂（真正極樂寺）'));
+  assert.ok(monday.includes('龍安寺'));
+});
+
 test('每個開車抵達的地點與住宿都有兩處不同的停車場、導航位置及費率來源', () => {
   const destinations = new Set(['bakuro','ikko','omo']);
   for (const [group, routeLegs] of Object.entries(legs)) {
