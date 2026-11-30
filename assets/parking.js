@@ -300,6 +300,26 @@ window.TRIP_PARKING = {
       }
     ]
   },
+  "rurikoin": {
+    "note": "瑠璃光院沒有停車場，寺方建議搭大眾運輸。勿停附近便利商店顧客車位；以下為附近獨立收費車場，先確認空位與入口標價。",
+    "source": "https://rurikoin.komyoji.com/",
+    "lots": [
+      {
+        "name": "京都ガーデンテラス Parking",
+        "query": "京都ガーデンテラス Parking 京都市左京区上高野東山63",
+        "rate": "08:00–20:00 每 30 分 ¥100，日間最高 ¥500；20:00–08:00 每 60 分 ¥100，夜間最高 ¥200。",
+        "note": "第三方資料列 8 個車位，數量少，請依現場標示收費。",
+        "source": "https://www.navitime.co.jp/parking/around/?spt=02043.715182&option=always_open&page=2"
+      },
+      {
+        "name": "akippa 八瀬比叡山口駅前駐車場",
+        "query": "akippa 八瀬比叡山口駅前駐車場 京都市左京区八瀬野瀬町168",
+        "rate": "網站顯示 ¥800／日起，實際 12/7 價格及空位以預訂頁為準。",
+        "note": "預約制，需事先確認 12/7 車位及停車條件。",
+        "source": "https://www.akippa.com/parking/06bed41daacd134a021ffeec3a6b769c"
+      }
+    ]
+  },
   "rentalExample": {
     "note": "Toyota 臨空城站前店是原手冊的還車範例，請直接開到訂單指定門市交車。若提前抵達需要等候，附近可暫停下列兩處，還車仍須回門市完成。",
     "source": "https://www.r-shinosaka.jp/shop/009/",

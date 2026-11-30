@@ -19,11 +19,29 @@
       inari:       {mode:'transit', minutes:41},
       delta:       {mode:'transit', minutes:27}
     }
+  }, {
+    name: '瑠璃光院',
+    query: '瑠璃光院 京都市左京区上高野東山55',
+    website: 'https://rurikoin.komyoji.com/',
+    photo: 'assets/places/rurikoin.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:%E7%91%A0%E7%92%83%E5%85%89%E9%99%A2%E3%81%AE2%E9%9A%8E%E6%9B%B8%E9%99%A2%E3%81%AE%E7%B4%85%E8%91%89.jpg',
+    photoCredit: '山本海行，CC BY-SA 4.0',
+    alt: '瑠璃光院二樓書院與秋季楓葉',
+    availableDates: ['12/07'],
+    hours: [10 * 60, 16 * 60 + 30],
+    details: '12/7 開放 10:00–17:00，16:30 截止入場。成人 ¥2,000，當天免預約，現場購票。',
+    note: '錦市場 12:00 結束後直開約 28 分，另計取車、找車位、步行及排隊；如果參觀 1 小時，會壓縮貴船與接近 16:15 結束參拜的鞍馬寺，請視當天狀況調整。',
+    alternative: {from:'nishiki', mode:'transit', minutes:47, note:'從錦市場搭大眾運輸約 47 分；需再回錦市場附近取車。'},
+    parking: 'rurikoin',
+    routes: {
+      nishiki:{mode:'driving', minutes:28}
+    }
   }];
 
-  function nearby(stops, timings, candidates = destinations) {
+  function nearby(stops, timings, candidates = destinations, date = null) {
     const matches = [];
     for (const destination of candidates) {
+      if (destination.availableDates && !destination.availableDates.includes(date)) continue;
       const [opens, closes] = destination.hours || [0, 24 * 60];
       const options = [];
       stops.forEach(({place}, index) => {

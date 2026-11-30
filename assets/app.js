@@ -238,9 +238,12 @@
       const origin = places[from];
       const start = {query:origin.coord ? origin.coord.join(',') : origin.query};
       const label = `從${origin.name}${modes[route.mode]}約 ${route.minutes} 分鐘`;
+      const altRoute = destination.alternative;
+      const alternative = altRoute ? `<p>${escape(altRoute.note)}<br>${link(mapRoute(start, destination, altRoute.mode),'查看大眾運輸路線','text-link')}</p>` : '';
+      const credit = destination.photoSource ? `<small class="optional-credit">${link(destination.photoSource, destination.photoCredit, 'text-link')}</small>` : '';
       return `<article class="optional-place-card">
         <a href="${escape(destination.website)}" target="_blank" rel="noopener noreferrer" aria-label="查看${escape(destination.name)}官方資訊"><img src="${escape(destination.photo)}" alt="${escape(destination.alt)}" loading="lazy"></a>
-        <div><h3>${escape(destination.name)}</h3>${link(mapRoute(start, destination, route.mode), label, 'text-link')}</div>
+        <div><h3>${escape(destination.name)}</h3>${destination.details ? `<p>${escape(destination.details)}</p>` : ''}${destination.note ? `<p>${escape(destination.note)}</p>` : ''}${link(mapRoute(start, destination, route.mode), label, 'text-link')}${alternative}${destination.parking ? renderParking(destination.parking) : ''}${credit}</div>
       </article>`;
     }).join('');
     return `<section class="optional-places" id="optional-places" aria-labelledby="optional-places-title"><h2 id="optional-places-title">彈性景點</h2>${cards}</section>`;
@@ -249,7 +252,7 @@
   function renderDay(day) {
     const isAlternate = day.index === 3 && state.group === 'jiawei';
     const current = getCurrent(day);
-    const nearby = window.TRIP_OPTIONAL_PLACES.nearby(current.stops, schedule.calculate(day, state.group));
+    const nearby = window.TRIP_OPTIONAL_PLACES.nearby(current.stops, schedule.calculate(day, state.group), undefined, day.date);
     const optionalLink = nearby.length ? '<a class="optional-jump" href="#optional-places">查看附近彈性景點</a>' : '';
     itinerary.style.setProperty('--route-color',routeStyle(day,state.group).color);
     const guide=!isAlternate && dayGuides[String(day.index)]?`<div class="note info">${escape(dayGuides[String(day.index)])}</div>`:'';

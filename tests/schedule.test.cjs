@@ -33,6 +33,18 @@ test('新彈性景點依所選分組、60 分鐘上限與抵達時段篩選', ()
   assert.deepEqual(Array.from(matches, match => match.destination.name), ['展場附近']);
 });
 
+test('瑠璃光院在 12/7 從錦市場出發可作彈性景點，其他日期不顯示', () => {
+  const {nearby} = context.window.TRIP_OPTIONAL_PLACES;
+  const d = day(4);
+  const options = nearby(d.stops, schedule.calculate(d), undefined, d.date);
+  const temple = options.find(item => item.destination.name === '瑠璃光院');
+  assert.ok(temple);
+  assert.equal(temple.from, 'nishiki');
+  assert.equal(temple.route.minutes, 28);
+  assert.equal(nearby(d.stops, schedule.calculate(d), undefined, '12/08').some(item => item.destination.name === '瑠璃光院'), false);
+  assert.equal(context.window.TRIP_PARKING.rurikoin.lots.length, 2);
+});
+
 test('每個開車抵達的地點與住宿都有兩處不同的停車場、導航位置及費率來源', () => {
   const destinations = new Set(['bakuro','ikko','omo']);
   for (const [group, routeLegs] of Object.entries(legs)) {

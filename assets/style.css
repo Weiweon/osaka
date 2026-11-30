@@ -91,9 +91,10 @@
 /* 單日路線一小時內可到的彈性景點 */
 .optional-jump{display:inline-block;margin-top:8px;font-weight:650;color:inherit;text-underline-offset:3px}
 .optional-places{scroll-margin-top:calc(var(--day-nav-h,96px) + 12px);padding:24px 0 0}.optional-place-card + .optional-place-card{margin-top:12px}.optional-places h2{font-size:1.45rem;margin:0 0 16px}
-.optional-place-card{display:flex;align-items:center;gap:20px;max-width:580px;padding:14px;border:1px solid #e2ebe4;border-radius:15px;background:#fff;box-shadow:var(--shadow)}
+.optional-place-card{display:flex;align-items:flex-start;gap:20px;max-width:580px;padding:14px;border:1px solid #e2ebe4;border-radius:15px;background:#fff;box-shadow:var(--shadow)}
 .optional-place-card>a{display:block;width:180px;flex:none}.optional-place-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
 .optional-place-card h3{font-size:1rem;line-height:1.5;margin:0 0 10px}
+.optional-place-card>div{min-width:0;flex:1}.optional-place-card>div>p{font-size:.9rem;line-height:1.6;margin:0 0 10px}.optional-credit{display:block;margin-top:8px;font-size:.75rem}
 @media(max-width:480px){.optional-place-card{gap:14px}.optional-place-card>a{width:120px}.optional-places{padding-top:20px}}
 
 /* 每個自駕停靠點的停車選擇；住宿資訊共用相同費率。 */
