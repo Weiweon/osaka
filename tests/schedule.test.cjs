@@ -14,7 +14,7 @@ const day = n => days.find(item => item.index === n);
 
 test('京都店出現在可造訪的京都日期，抵達京都時已打烊的 12/5 除外', () => {
   const {nearby} = context.window.TRIP_OPTIONAL_PLACES;
-  const origins = days.map(d => nearby(d.stops, schedule.calculate(d))[0]?.from || null);
+  const origins = days.map(d => nearby(d.stops, schedule.calculate(d)).find(item => item.destination.name === '寶可夢中心京都店')?.from || null);
   assert.deepEqual(Array.from(origins), [null, null, 'yasaka', 'nishiki', 'shorinji', null]);
   const split = day(3);
   assert.equal(nearby(split.alternate.stops, schedule.calculate(split, 'jiawei'))[0].from, 'yasaka');
@@ -43,6 +43,23 @@ test('瑠璃光院在 12/7 從錦市場出發可作彈性景點，其他日期�
   assert.equal(temple.route.minutes, 28);
   assert.equal(nearby(d.stops, schedule.calculate(d), undefined, '12/08').some(item => item.destination.name === '瑠璃光院'), false);
   assert.equal(context.window.TRIP_PARKING.rurikoin.lots.length, 2);
+});
+
+test('任天堂大阪店及京都店依日期和同行路線顯示', () => {
+  const {nearby} = context.window.TRIP_OPTIONAL_PLACES;
+  const names = (n, group='friends') => {
+    const d = day(n);
+    const stops = group === 'jiawei' ? d.alternate.stops : d.stops;
+    return nearby(stops, schedule.calculate(d, group), undefined, d.date);
+  };
+  const osaka = items => items.find(x => x.destination.name.startsWith('Nintendo OSAKA'));
+  const kyoto = items => items.find(x => x.destination.name.startsWith('Nintendo KYOTO'));
+  assert.equal(osaka(names(1)).from, 'glico');
+  assert.equal(osaka(names(5)).from, 'pokemonOsaka');
+  assert.equal(kyoto(names(4)).from, 'nishiki');
+  assert.equal(kyoto(names(3, 'jiawei')).from, 'yasaka');
+  assert.equal(osaka(names(6)), undefined);
+  assert.equal(kyoto(names(2)), undefined);
 });
 
 test('每個開車抵達的地點與住宿都有兩處不同的停車場、導航位置及費率來源', () => {

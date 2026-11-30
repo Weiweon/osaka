@@ -237,7 +237,7 @@
     const cards = matches.map(({destination, from, route}) => {
       const origin = places[from];
       const start = {query:origin.coord ? origin.coord.join(',') : origin.query};
-      const label = `從${origin.name}${modes[route.mode]}約 ${route.minutes} 分鐘`;
+      const label = route.label || `從${origin.name}${modes[route.mode]}約 ${route.minutes} 分鐘`;
       const altRoute = destination.alternative;
       const alternative = altRoute ? `<p>${escape(altRoute.note)}<br>${link(mapRoute(start, destination, altRoute.mode),'查看大眾運輸路線','text-link')}</p>` : '';
       const credit = destination.photoSource ? `<small class="optional-credit">${link(destination.photoSource, destination.photoCredit, 'text-link')}</small>` : '';

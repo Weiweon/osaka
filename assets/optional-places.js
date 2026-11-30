@@ -36,6 +36,39 @@
     routes: {
       nishiki:{mode:'driving', minutes:28}
     }
+  }, {
+    name: 'Nintendo OSAKA 大阪任天堂商店',
+    query: '34.701789,135.4965763',
+    website: 'https://www.nintendo.com/jp/officialstore/#osaka',
+    photo: 'assets/places/nintendo-osaka.jpg',
+    photoSource: 'https://www.nintendo.com/jp/topics/article/fc5a4a4b-6a02-4389-9dce-e71bac75d97c',
+    photoCredit: '任天堂官方開幕商品資料照',
+    alt: 'Nintendo OSAKA 開幕時的任天堂角色商品',
+    hours: [10 * 60, 20 * 60],
+    details: 'LUCUA SOUTH 13 樓，營業時間 10:00–20:00；與寶可夢中心大阪店在同一層樓。',
+    note: '週末、假日等人潮較多時可能發放整理券。12/8 逛寶可夢中心時可順路前往，請自行預留逛店及排隊時間。',
+    routes: {
+      glico:       {mode:'transit', minutes:18},
+      juso:        {mode:'transit', minutes:19},
+      pokemonOsaka:{mode:'walking', minutes:2, label:'與寶可夢中心大阪店同在 13 樓，步行約 2 分鐘（估計）'}
+    }
+  }, {
+    name: 'Nintendo KYOTO 京都任天堂商店',
+    query: '35.0035271,135.768255',
+    website: 'https://www.nintendo.com/jp/officialstore/#kyoto',
+    photo: 'assets/places/nintendo-kyoto.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:Nintendo_Kyoto_(PXL_20231226_063719920).jpg',
+    photoCredit: 'IagoQnsi，CC BY 4.0',
+    alt: 'Nintendo KYOTO 店內的任天堂角色商品',
+    hours: [10 * 60 + 30, 20 * 60],
+    details: '京都高島屋 S.C.［T8］7 樓，營業時間 10:30–20:00。',
+    note: '週末、假日等人潮較多時可能發放整理券，開店後在 7 樓店前領取。逛錦市場時可順路前往。',
+    routes: {
+      nishiki: {mode:'walking', minutes:6},
+      yasaka:  {mode:'walking', minutes:14},
+      kiyomizu:{mode:'walking', minutes:32},
+      shorinji:{mode:'transit', minutes:25}
+    }
   }];
 
   function nearby(stops, timings, candidates = destinations, date = null) {
