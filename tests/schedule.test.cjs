@@ -6,11 +6,35 @@ const vm = require('node:vm');
 
 const context = {window:{}, Date};
 vm.createContext(context);
-for (const file of ['itinerary.js', 'transport.js', 'schedule.js']) {
+for (const file of ['itinerary.js', 'transport.js', 'schedule.js', 'parking.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'assets', file), 'utf8'), context, {filename:file});
 }
 const {TRIP_DAYS:days, TRIP_LEGS:legs, TRIP_SCHEDULE:schedule} = context.window;
 const day = n => days.find(item => item.index === n);
+
+test('每個開車抵達的地點與住宿都有兩處不同的停車場、導航位置及費率來源', () => {
+  const destinations = new Set(['bakuro','ikko','omo']);
+  for (const [group, routeLegs] of Object.entries(legs)) {
+    const d = day(Number(group.split('-')[0]));
+    const stops = group.endsWith('-jiawei') ? d.alternate.stops : d.stops;
+    routeLegs.forEach((leg, i) => {
+      const segments = leg.segments || [{mode:leg.mode,to:stops[i+1].place}];
+      for (const segment of segments) {
+        if (segment.mode === 'car') destinations.add(segment.to === 'viewlandBase' ? 'viewland' : segment.to);
+      }
+    });
+  }
+  for (const place of destinations) {
+    const guide = context.window.TRIP_PARKING[place];
+    assert.ok(guide, place);
+    assert.equal(guide.lots.length, 2, place);
+    assert.equal(new Set(guide.lots.map(lot => lot.query)).size, 2, place);
+    for (const lot of guide.lots) {
+      assert.ok(lot.name && lot.query && lot.rate, place);
+      assert.equal(new URL(lot.source).protocol, 'https:');
+    }
+  }
+});
 
 test('每一站從前一站離開時間與交通時間銜接', () => {
   for (const d of days) {

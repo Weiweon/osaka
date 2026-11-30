@@ -6,6 +6,7 @@
   const dealerInstagram = window.SUFES_INSTAGRAM || {};
   const photos = window.TRIP_PHOTOS || {};
   const transport = window.TRIP_LEGS || {};
+  const parking = window.TRIP_PARKING || {};
   const returnNotes = window.TRIP_RETURN_NOTES || {};
   const dayGuides = window.TRIP_DAY_GUIDES || {};
   const roads = window.TRIP_ROUTES || {};
@@ -155,6 +156,27 @@
     return `停留 ${duration} · ${time(item.begin)}–${time(item.plannedEnd)}${waiting}${meeting}`;
   }
   const googleMode = mode => mode==='walk'?'walking':mode==='car'?'driving':'transit';
+  function renderParking(place) {
+    const guide = parking[place];
+    if (!guide) return '';
+    const heading = guide.hotel ? `${guide.hotel} · 停車選擇` : place === 'rentalExample' ? '還車前臨停' : '附近停車場';
+    const lots = guide.lots.map(lot => {
+      const directions = `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(lot.query)}`;
+      return `<div class="parking-lot"><h5>${escape(lot.name)}</h5><p class="parking-rate">${escape(lot.rate)}</p><p>${escape(lot.note)}</p><div class="parking-links">${link(directions,'Google 地圖導航','parking-map')}${link(lot.source,'查看收費資料','parking-source')}</div></div>`;
+    }).join('');
+    return `<details class="parking-guide" data-parking-place="${escape(place)}"><summary>${escape(heading)}<span>2 處</span></summary><div class="parking-content"><p>${escape(guide.note)}</p>${lots}<div class="parking-foot">普通車・日圓 · ${escape(window.TRIP_PARKING_CHECKED)} 查核，以入口標價為準。${guide.source ? link(guide.source,'地點資訊','parking-source') : ''}</div></div></details>`;
+  }
+
+  const sharedParking = {chion:'viewland', ine:'inecafe', funaya:'inecafe'};
+  function stopParking(day, group, place) {
+    const sharedWith = sharedParking[place];
+    if (!sharedWith) return renderParking(place);
+    const index = day.stops.findIndex(stop => stop.place === sharedWith);
+    if (index < 0) return '';
+    const code = stopCode(day, group, index);
+    return `<a class="parking-shared" href="#stop-${escape(code)}">沿用 ${escape(code)} ${escape(places[sharedWith].name)} 的停車場</a>`;
+  }
+
   function renderStops(day, isAlternate) {
     const group=isAlternate?'jiawei':'friends';
     const times=schedule.calculate(day,group);
@@ -170,8 +192,9 @@
       } else if(next) {
         route=`<a class="stop-link" href="${escape(mapRoute(p,next,googleMode(tripLeg?.mode)))}" target="_blank" rel="noopener noreferrer">查看 Google 地圖當日路線 ↗</a>`;
       }
-      const legMarkup=tripLeg?`<div class="transport-leg"><div class="transport-leg-head"><span class="transport-mode">${transportIcon(tripLeg.mode)}<strong>${escape(tripLeg.label)}</strong></span><span class="transport-time">${escape(tripLeg.duration)}</span></div>${tripLeg.note?`<p>${escape(tripLeg.note)}</p>`:''}${route}</div>`:'';
-      return `<li class="timeline-item" id="stop-${escape(stopCode(day,group,i))}"><span class="timeline-number">${escape(stopCode(day,group,i))}</span><div class="stop-body"><div class="stop-info-grid"><div class="stop-details"><div class="stop-top"><span class="stop-time">${escape(schedule.format(day,timing.arrival))}</span><span class="time-label">${escape(timeLabel)}</span><span class="stop-name">${escape(p.name)}</span></div><p class="stop-meta">${escape(stopTiming(day,timing))}</p>${s.note ? `<p class="stop-note">${escape(s.note)}</p>` : ''}<a class="stop-link" href="${escape(mapSearch(p))}" target="_blank" rel="noopener noreferrer">景點位置 ↗</a>${p.website ? ` · <a class="stop-link" href="${escape(p.website)}" target="_blank" rel="noopener noreferrer">營業資訊 ↗</a>` : ''}</div>${renderPhoto(s.place)}</div>${s.pickup ? renderSimPickup() : ''}${s.raceInfo ? renderRaceGuide() : ''}${legMarkup}</div></li>`;
+      const returnParking = tripLeg?.segments?.some(segment => segment.to === 'rentalExample' && segment.mode === 'car') ? renderParking('rentalExample') : '';
+      const legMarkup=tripLeg?`<div class="transport-leg"><div class="transport-leg-head"><span class="transport-mode">${transportIcon(tripLeg.mode)}<strong>${escape(tripLeg.label)}</strong></span><span class="transport-time">${escape(tripLeg.duration)}</span></div>${tripLeg.note?`<p>${escape(tripLeg.note)}</p>`:''}${route}${returnParking}</div>`:'';
+      return `<li class="timeline-item" id="stop-${escape(stopCode(day,group,i))}"><span class="timeline-number">${escape(stopCode(day,group,i))}</span><div class="stop-body"><div class="stop-info-grid"><div class="stop-details"><div class="stop-top"><span class="stop-time">${escape(schedule.format(day,timing.arrival))}</span><span class="time-label">${escape(timeLabel)}</span><span class="stop-name">${escape(p.name)}</span></div><p class="stop-meta">${escape(stopTiming(day,timing))}</p>${s.note ? `<p class="stop-note">${escape(s.note)}</p>` : ''}<a class="stop-link" href="${escape(mapSearch(p))}" target="_blank" rel="noopener noreferrer">景點位置 ↗</a>${p.website ? ` · <a class="stop-link" href="${escape(p.website)}" target="_blank" rel="noopener noreferrer">營業資訊 ↗</a>` : ''}</div>${renderPhoto(s.place)}</div>${stopParking(day,group,s.place)}${s.pickup ? renderSimPickup() : ''}${s.raceInfo ? renderRaceGuide() : ''}${legMarkup}</div></li>`;
     }).join('');
   }
   function dealerCard(dealer) {
@@ -423,5 +446,8 @@
   const markNavStuck = () => nav.classList.toggle('is-stuck', window.scrollY>0 && nav.getBoundingClientRect().top<=0.5);
   window.addEventListener('scroll', markNavStuck, {passive:true});
   window.addEventListener('resize', ()=>{syncNavHeight();markNavStuck();});
+  document.querySelectorAll('[data-hotel-parking]').forEach(slot => {
+    slot.innerHTML = renderParking(slot.dataset.hotelParking);
+  });
   initMap();render();syncNavHeight();markNavStuck();
 })();

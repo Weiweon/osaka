@@ -94,3 +94,17 @@
 .optional-place-card>a{display:block;width:180px;flex:none}.optional-place-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
 .optional-place-card h3{font-size:1rem;line-height:1.5;margin:0 0 10px}
 @media(max-width:480px){.optional-place-card{gap:14px}.optional-place-card>a{width:120px}.optional-places{padding-top:36px}}
+
+/* 每個自駕停靠點的停車選擇；住宿資訊共用相同費率。 */
+.parking-guide{margin:12px 0 4px;border:1px solid #cdded5;border-radius:9px;background:#f7faf7;color:#254943;overflow-wrap:anywhere}
+.parking-guide summary{cursor:pointer;padding:10px 12px;font-size:.94rem;font-weight:700;line-height:1.45}
+.parking-guide summary span{margin-left:.5em;color:#506b5f;font-size:.82rem;font-weight:500;white-space:nowrap}
+.parking-guide[open] summary{border-bottom:1px solid #dbe7df}
+.parking-content{padding:0 12px 12px}.parking-content>p,.parking-lot p{margin:8px 0;font-size:.92rem;line-height:1.6}
+.parking-lot{border-top:1px solid #dbe7df;padding:10px 0}.parking-lot h5{margin:0;font-size:1rem;line-height:1.45}
+.parking-lot .parking-rate{color:#183d35;font-weight:650}
+.parking-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.parking-map,.parking-source,.parking-shared{display:inline-block;padding:4px 0;color:#205e51;font-size:.88rem;text-underline-offset:3px}
+.parking-map{font-weight:750}.parking-shared{margin-top:6px}
+.parking-foot{border-top:1px solid #dbe7df;padding-top:7px;color:#51665b;font-size:.82rem;line-height:1.6}.parking-foot a{margin-left:.4em}
+.stay-parking{grid-column:1 / -1;min-width:0}.stay-parking .parking-guide{margin:0 0 6px}
