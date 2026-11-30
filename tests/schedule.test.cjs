@@ -6,11 +6,32 @@ const vm = require('node:vm');
 
 const context = {window:{}, Date};
 vm.createContext(context);
-for (const file of ['itinerary.js', 'transport.js', 'schedule.js', 'parking.js']) {
+for (const file of ['itinerary.js', 'transport.js', 'schedule.js', 'parking.js', 'optional-places.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'assets', file), 'utf8'), context, {filename:file});
 }
 const {TRIP_DAYS:days, TRIP_LEGS:legs, TRIP_SCHEDULE:schedule} = context.window;
 const day = n => days.find(item => item.index === n);
+
+test('京都店出現在可造訪的京都日期，抵達京都時已打烊的 12/5 除外', () => {
+  const {nearby} = context.window.TRIP_OPTIONAL_PLACES;
+  const origins = days.map(d => nearby(d.stops, schedule.calculate(d))[0]?.from || null);
+  assert.deepEqual(Array.from(origins), [null, null, 'yasaka', 'nishiki', 'shorinji', null]);
+  const split = day(3);
+  assert.equal(nearby(split.alternate.stops, schedule.calculate(split, 'jiawei'))[0].from, 'yasaka');
+});
+
+test('新彈性景點依所選分組、60 分鐘上限與抵達時段篩選', () => {
+  const {nearby} = context.window.TRIP_OPTIONAL_PLACES;
+  const split = day(3);
+  const candidates = [
+    {name:'展場附近', hours:[11*60,16*60], routes:{hall:{mode:'walking', minutes:60}}},
+    {name:'太遠', routes:{hall:{mode:'transit', minutes:61}}},
+    {name:'抵達時已打烊', hours:[6*60,9*60], routes:{hall:{mode:'walking', minutes:5}}}
+  ];
+  assert.equal(nearby(split.stops, schedule.calculate(split), candidates).length, 0);
+  const matches = nearby(split.alternate.stops, schedule.calculate(split, 'jiawei'), candidates);
+  assert.deepEqual(Array.from(matches, match => match.destination.name), ['展場附近']);
+});
 
 test('每個開車抵達的地點與住宿都有兩處不同的停車場、導航位置及費率來源', () => {
   const destinations = new Set(['bakuro','ikko','omo']);

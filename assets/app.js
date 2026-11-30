@@ -231,13 +231,30 @@
       ${dealerMarkup()}
       <details class="event-details"><summary>查看官方活動海報</summary><img class="poster" src="assets/sufes-nagoya-2026.jpg" alt="SUPER FESTIVAL 名古屋官方海報：2026 年 12 月 6 日，11:00 至 16:00，吹上 Hall 2 樓" loading="lazy"><p class="source-note">圖片來源：${link(poster,'ART STORM 官方海報','text-link')}</p></details></section>`;
   }
+  function renderOptionalPlaces(matches) {
+    if (!matches.length) return '';
+    const modes = {walking:'步行', transit:'搭大眾運輸', driving:'開車'};
+    const cards = matches.map(({destination, from, route}) => {
+      const origin = places[from];
+      const start = {query:origin.coord ? origin.coord.join(',') : origin.query};
+      const label = `從${origin.name}${modes[route.mode]}約 ${route.minutes} 分鐘`;
+      return `<article class="optional-place-card">
+        <a href="${escape(destination.website)}" target="_blank" rel="noopener noreferrer" aria-label="查看${escape(destination.name)}官方資訊"><img src="${escape(destination.photo)}" alt="${escape(destination.alt)}" loading="lazy"></a>
+        <div><h3>${escape(destination.name)}</h3>${link(mapRoute(start, destination, route.mode), label, 'text-link')}</div>
+      </article>`;
+    }).join('');
+    return `<section class="optional-places" id="optional-places" aria-labelledby="optional-places-title"><h2 id="optional-places-title">彈性景點</h2>${cards}</section>`;
+  }
+
   function renderDay(day) {
     const isAlternate = day.index === 3 && state.group === 'jiawei';
     const current = getCurrent(day);
+    const nearby = window.TRIP_OPTIONAL_PLACES.nearby(current.stops, schedule.calculate(day, state.group));
+    const optionalLink = nearby.length ? '<a class="optional-jump" href="#optional-places">查看附近彈性景點</a>' : '';
     itinerary.style.setProperty('--route-color',routeStyle(day,state.group).color);
     const guide=!isAlternate && dayGuides[String(day.index)]?`<div class="note info">${escape(dayGuides[String(day.index)])}</div>`:'';
     const after=!isAlternate && returnNotes[String(day.index)]?`<p class="return-note"><strong>回程與取車</strong><br>${escape(returnNotes[String(day.index)])}</p>`:'';
-    itinerary.innerHTML = `<div class="day-banner"><div><div class="kicker">DAY ${day.index} · ${escape(current.area.toUpperCase())}</div><h2>${escape(current.title)}</h2><p>${escape(current.summary)}</p></div><span class="date-pill">${day.date} 週${day.weekday}</span></div>${renderNotes(current.notes)}${guide}<section class="timeline-card" aria-labelledby="timeline-title"><div class="timeline-card-head"><h3 id="timeline-title">${isAlternate ? '建議交通與時間' : '今日行程'}</h3><span>預計抵達及停留</span></div><p class="timeline-mode-note">依各站停留及交通逐站推算；一般 1 小時、指定寺社與錦市場 2 小時、名古屋展場及原定 Outlet 3 小時。12/8 勝林寺、寶可夢中心大阪店及中途 OMO 各 30 分鐘、梅田車站 5 分鐘；賽馬看到第 3 場。會合、住宿與轉乘依各站標示。交通為 ${escape(window.TRIP_TRANSPORT_CHECKED || '2026/11/25')} 查詢快照及標示的吊椅時間，非即時預測；另計停車、候車及排隊。</p><ol class="timeline">${renderStops(current,isAlternate)}</ol>${after}</section>${isAlternate ? renderEvent() : ''}`;
+    itinerary.innerHTML = `<div class="day-banner"><div><div class="kicker">DAY ${day.index} · ${escape(current.area.toUpperCase())}</div><h2>${escape(current.title)}</h2><p>${escape(current.summary)}</p>${optionalLink}</div><span class="date-pill">${day.date} 週${day.weekday}</span></div>${renderNotes(current.notes)}${guide}<section class="timeline-card" aria-labelledby="timeline-title"><div class="timeline-card-head"><h3 id="timeline-title">${isAlternate ? '建議交通與時間' : '今日行程'}</h3><span>預計抵達及停留</span></div><p class="timeline-mode-note">依各站停留及交通逐站推算；一般 1 小時、指定寺社與錦市場 2 小時、名古屋展場及原定 Outlet 3 小時。12/8 勝林寺、寶可夢中心大阪店及中途 OMO 各 30 分鐘、梅田車站 5 分鐘；賽馬看到第 3 場。會合、住宿與轉乘依各站標示。交通為 ${escape(window.TRIP_TRANSPORT_CHECKED || '2026/11/25')} 查詢快照及標示的吊椅時間，非即時預測；另計停車、候車及排隊。</p><ol class="timeline">${renderStops(current,isAlternate)}</ol>${after}</section>${isAlternate ? renderEvent() : ''}${renderOptionalPlaces(nearby)}`;
   }
   function initMap() {
     if (!window.L) { document.querySelector('#map-fallback').hidden=false; return; }
