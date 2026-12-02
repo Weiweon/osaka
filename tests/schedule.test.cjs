@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const context = {window:{}, Date};
 vm.createContext(context);
-for (const file of ['itinerary.js', 'transport.js', 'schedule.js', 'parking.js', 'optional-places.js']) {
+for (const file of ['itinerary.js', 'transport.js', 'schedule.js', 'parking.js', 'optional-places.js', 'koyo.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'assets', file), 'utf8'), context, {filename:file});
 }
 const {TRIP_DAYS:days, TRIP_LEGS:legs, TRIP_SCHEDULE:schedule} = context.window;
@@ -33,16 +33,12 @@ test('新彈性景點依所選分組、60 分鐘上限與抵達時段篩選', ()
   assert.deepEqual(Array.from(matches, match => match.destination.name), ['展場附近']);
 });
 
-test('瑠璃光院在 12/7 從錦市場出發可作彈性景點，其他日期不顯示', () => {
-  const {nearby} = context.window.TRIP_OPTIONAL_PLACES;
+test('瑠璃光院已從彈性景點移除，連同它的停車資料', () => {
+  const {nearby, destinations} = context.window.TRIP_OPTIONAL_PLACES;
+  assert.equal(destinations.some(item => item.id === 'rurikoin' || item.name.includes('瑠璃光院')), false);
   const d = day(4);
-  const options = nearby(d.stops, schedule.calculate(d), undefined, d.date);
-  const temple = options.find(item => item.destination.name === '瑠璃光院');
-  assert.ok(temple);
-  assert.equal(temple.from, 'nishiki');
-  assert.equal(temple.route.minutes, 28);
-  assert.equal(nearby(d.stops, schedule.calculate(d), undefined, '12/08').some(item => item.destination.name === '瑠璃光院'), false);
-  assert.equal(context.window.TRIP_PARKING.rurikoin.lots.length, 2);
+  assert.equal(nearby(d.stops, schedule.calculate(d), undefined, d.date).some(item => item.destination.name.includes('瑠璃光院')), false);
+  assert.equal(context.window.TRIP_PARKING.rurikoin, undefined);
 });
 
 test('任天堂大阪店及京都店依日期和同行路線顯示', () => {
@@ -75,6 +71,95 @@ test('賞楓景點依開放日期、分組與可到達時間顯示', () => {
   assert.ok(!monday.includes('大德寺 黃梅院'));
   assert.ok(monday.includes('真如堂（真正極樂寺）'));
   assert.ok(monday.includes('龍安寺'));
+});
+
+test('全部彈性景點依建議參訪日排序並編號，且都能標在地圖上', () => {
+  const {plan, destinations} = context.window.TRIP_OPTIONAL_PLACES;
+  const items = plan(days, schedule);
+  assert.equal(items.length, destinations.length);
+  assert.deepEqual(Array.from(items, item => [item.code, item.destination.id, item.suggested.day, item.suggested.from]), [
+    ['彈1', 'ryoanji', 3, 'kitano'],
+    ['彈2', 'obaiin', 3, 'kitano'],
+    ['彈3', 'nintendoKyoto', 4, 'nishiki'],
+    ['彈4', 'pokemonKyoto', 4, 'nishiki'],
+    ['彈5', 'shinnyodo', 4, 'nishiki'],
+    ['彈6', 'nintendoOsaka', 5, 'pokemonOsaka']
+  ]);
+  for (let i = 1; i < items.length; i++) assert.ok(items[i].suggested.day >= items[i-1].suggested.day);
+  assert.equal(new Set(items.map(item => item.destination.id)).size, items.length);
+  for (const {destination, options, suggested} of items) {
+    assert.equal(destination.coord.length, 2, destination.name);
+    assert.ok(destination.coord[0] > 34 && destination.coord[0] < 36 && destination.coord[1] > 135 && destination.coord[1] < 137, destination.name);
+    assert.ok(destination.hoursLabel, destination.name);
+    // 建議日一定是可順路的日子之一，而且是其中單程最短的
+    assert.ok(options.includes(suggested), destination.name);
+    assert.equal(suggested.route.minutes, Math.min(...options.filter(o => !o.transfer).map(o => o.route.minutes)), destination.name);
+  }
+  // 只開放特定日期的景點不會被建議到其他天
+  assert.deepEqual(Array.from(items.find(item => item.destination.id === 'obaiin').options, o => [o.date, o.group]), [['12/06', 'friends']]);
+});
+
+test('沒有順路日的彈性景點排在最後，仍會拿到代號', () => {
+  const {plan} = context.window.TRIP_OPTIONAL_PLACES;
+  const items = plan(days, schedule, [
+    {id:'far', name:'太遠', routes:{hall:{mode:'transit', minutes:90}}},
+    {id:'near', name:'展場旁', routes:{hall:{mode:'walking', minutes:5}}}
+  ]);
+  assert.deepEqual(Array.from(items, item => [item.code, item.destination.id, item.suggested ? item.suggested.day : null, item.suggested ? item.suggested.group : null]),
+    [['彈1', 'near', 3, 'jiawei'], ['彈2', 'far', null, null]]);
+});
+
+test('紅字營業時間只掛在行程中實際存在的地點', () => {
+  const places = context.window.TRIP_PLACES;
+  const withHours = Object.entries(places).filter(([, place]) => place.hours);
+  assert.ok(withHours.length >= 9);
+  for (const [id, place] of withHours) {
+    assert.equal(typeof place.hours, 'string', id);
+    assert.ok(/\d{1,2}:\d{2}/.test(place.hours), id);
+    assert.ok(days.some(d => [...d.stops, ...(d.alternate ? d.alternate.stops : [])].some(stop => stop.place === id)), id);
+  }
+});
+
+test('每個彈性景點都有至少兩處不同的停車場、料金與費率來源', () => {
+  const {destinations} = context.window.TRIP_OPTIONAL_PLACES;
+  for (const destination of destinations) {
+    const guide = context.window.TRIP_PARKING[destination.parking];
+    assert.ok(guide, destination.name);
+    assert.ok(guide.lots.length >= 2, destination.name);
+    assert.equal(new Set(guide.lots.map(lot => lot.query)).size, guide.lots.length, destination.name);
+    for (const lot of guide.lots) {
+      assert.ok(lot.name && lot.query, destination.name);
+      assert.ok(/¥|免費/.test(lot.rate), `${destination.name} ${lot.name}`);
+      assert.equal(new URL(lot.source).protocol, 'https:');
+    }
+  }
+});
+
+test('紅葉現況以 JR 東海現場回報為主，沒收錄的景點才用京都市官方紀錄', () => {
+  const koyo = context.window.TRIP_KOYO;
+  const flexIds = new Set(context.window.TRIP_OPTIONAL_PLACES.destinations.map(item => item.id));
+  const visited = new Set(days.flatMap(d => [...d.stops, ...(d.alternate ? d.alternate.stops : [])].map(stop => stop.place)));
+  for (const id of ['kifune', 'ryoanji', 'obaiin', 'shinnyodo']) assert.ok(koyo.spots[id], id);
+  assert.equal(new URL(koyo.main.url).hostname, 'souda-kyoto.jp');
+  assert.equal(koyo.dates[koyo.dates.length - 1], koyo.official.updated.slice(0, 5));
+  for (const [id, spot] of Object.entries(koyo.spots)) {
+    assert.ok(flexIds.has(id) || visited.has(id), id);
+    assert.ok(spot.souda || spot.navi, id);
+    if (spot.souda) {
+      assert.ok(/^\d{7}$/.test(spot.souda.id), id);
+      assert.ok(koyo.conditions[spot.souda.condition], `${id} ${spot.souda.condition}`);
+      assert.ok(/^\d{2}\/\d{2}$/.test(spot.souda.shot) && spot.souda.notes && spot.souda.usual, id);
+    }
+    if (spot.navi) {
+      assert.equal(spot.navi.history.length, koyo.dates.length, id);
+      for (const level of spot.navi.history) assert.ok(koyo.levels[level], `${id} ${level}`);
+      // 紅葉只會往前推進，不會倒退
+      for (let i = 1; i < spot.navi.history.length; i++) assert.ok(spot.navi.history[i] >= spot.navi.history[i-1], id);
+      assert.equal(new URL(spot.navi.url).hostname, 'ja.kyoto.travel', id);
+    }
+  }
+  // 主要來源沒有收錄的只有這兩處
+  assert.deepEqual(Object.keys(koyo.spots).filter(id => !koyo.spots[id].souda).sort(), ['kurama', 'obaiin']);
 });
 
 test('每個開車抵達的地點與住宿都有兩處不同的停車場、導航位置及費率來源', () => {

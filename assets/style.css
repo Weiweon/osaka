@@ -110,3 +110,117 @@
 .parking-map{font-weight:750}.parking-shared{margin-top:6px}
 .parking-foot{border-top:1px solid #dbe7df;padding-top:7px;color:#51665b;font-size:.82rem;line-height:1.6}.parking-foot a{margin-left:.4em}
 .stay-parking{grid-column:1 / -1;min-width:0}.stay-parking .parking-guide{margin:0 0 6px}
+
+/* 2026/12/02：營業時間改紅色粗體；彈性景點固定列在頁尾並標上地圖；點選任何一站，標記變黃並閃爍。 */
+.hours,.hours-inline{color:#c8102e;font-weight:800}
+.hours{margin:6px 0 0;font-size:.97rem;line-height:1.5}
+.hours-label{margin-right:.15em}
+.hours-inline{font-size:1.08em}
+.race-alternative strong.hours-inline{color:#c8102e}
+.pickup-facts strong.hours-inline,.event-fact strong.hours-inline{font-size:.95rem}
+.optional-place-card .hours{font-size:1.02rem;margin:0 0 10px}
+.leaflet-popup-content .hours{margin:4px 0;font-size:.95rem}
+.stop-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.locate-btn{display:inline-flex;align-items:center;gap:5px;margin:8px 4px 0 0;padding:6px 11px 6px 8px;border:1px solid #bcd3c8;border-radius:99px;background:#fff;color:#1f5a50;font:inherit;font-size:.79rem;font-weight:800;line-height:1.2;cursor:pointer}
+.locate-btn:hover{background:#f1f8f4;border-color:#6aa28f}
+.locate-btn svg{width:14px;height:14px;flex:none}
+button.timeline-number{border:0;font-family:inherit;font-weight:800;line-height:1;cursor:pointer}
+button.overview-index-link{font-family:inherit;text-align:left;cursor:pointer}
+.locate-btn:focus-visible,.map-stop:focus-visible,.map-tool:focus-visible,.flex-code:focus-visible,.flex-day-open:focus-visible,button.timeline-number:focus-visible,button.overview-index-link:focus-visible{outline:2px solid #111;outline-offset:2px}
+.map-pin{background:none;border:0}
+.map-marker-flex{border-radius:7px;background:#1f2a37;color:#ffe08a;border-color:#ffe08a;box-shadow:0 2px 6px #0006}
+.map-pin-flex::after{content:'';position:absolute;left:50%;top:29px;margin-left:-6px;border:6px solid transparent;border-top:11px solid #1f2a37;border-bottom:0}
+.map-pin.is-focus .map-marker{background:#ffd60a;color:#111;border:3px solid #111;font-size:12px;box-shadow:0 0 0 4px rgba(255,214,10,.5),0 3px 10px #0008}
+.map-pin.is-focus.map-pin-flex::after{border-top-color:#111}
+.map-pin.is-focus::before{content:'';position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border:3px solid #e11d48;border-radius:50%;opacity:0;pointer-events:none;animation:pin-ring 1.6s ease-out infinite}
+.map-pin.is-flash .map-marker{animation:pin-blink .7s steps(1,end) 8}
+@keyframes pin-blink{0%,100%{background:#ffd60a;color:#111}50%{background:#e11d48;color:#fff}}
+@keyframes pin-ring{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.map-pin.is-focus::before{animation:none;opacity:.85;transform:scale(1.3)}.map-pin.is-flash .map-marker{animation-iteration-count:3}}
+.map-stops{position:relative}
+.map-stop:disabled{opacity:.55;cursor:default}
+.map-stop.is-flex span{background:#1f2a37;color:#ffe08a;border-radius:6px}
+.map-stop-sep{flex:0 0 auto;align-self:center;padding-left:9px;border-left:2px solid #d9e2dc;color:#55706a;font-size:.72rem;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.map-stop.is-focus,.overview-index-link.is-focus,.locate-btn.is-focus{background:#fff4b8;border-color:#111;color:#111;box-shadow:0 0 0 2px #ffd60a}
+.timeline-number.is-focus,.flex-code.is-focus{background:#ffd60a;color:#111;box-shadow:0 0 0 2px #111}
+.overview-index-row.is-flex>strong{color:#1f2a37}
+.overview-index-link.is-flex b{background:#1f2a37;color:#ffe08a}
+.overview-index-row .optional-jump{font-size:.82rem}
+.popup-code{display:inline-block;padding:1px 6px;border-radius:9px;background:var(--marker-color);color:#fff;font-size:.82em}
+.popup-code.is-flex{border-radius:5px;color:#ffe08a}
+.popup-links{margin-top:3px}
+.map-popup-stop.is-focus{margin-inline:-8px;padding:6px 8px;border-radius:8px;background:#fff8cc;box-shadow:inset 3px 0 0 #e11d48}
+.map-tool{padding:6px 10px;border:1px solid #b9c9c1;border-radius:8px;background:#fff;color:#1f4e46;font:inherit;font-size:.76rem;font-weight:800;box-shadow:0 1px 4px #0003;cursor:pointer}
+.map-tool:hover{background:#f1f8f4}
+.map-tool[hidden]{display:none}
+.map-frame{position:relative}
+.map-return{position:absolute;left:10px;bottom:48px;z-index:1001;padding:8px 12px;border:2px solid #111;border-radius:10px;background:#ffd60a;color:#111;font:inherit;font-size:.84rem;font-weight:800;box-shadow:0 2px 8px #0005;cursor:pointer}
+.map-return[hidden]{display:none}
+.map-return:focus-visible{outline:2px solid #111;outline-offset:2px}
+.flex-key{display:grid;place-items:center;width:20px;height:18px;border-radius:5px;background:#1f2a37;color:#ffe08a;font-size:.66rem;font-weight:800}
+.focus-key{width:15px;height:15px;border-radius:50%;background:#ffd60a;border:2px solid #111;box-shadow:0 0 0 2px rgba(225,29,72,.55)}
+.optional-places{padding:60px 0 0}
+.flex-day{margin-top:24px}
+.flex-day-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 13px;padding-bottom:10px;border-bottom:2px solid var(--route-color);font-size:1.02rem;color:#173d3d}
+.flex-day-tag{padding:4px 9px;border-radius:7px;background:var(--route-color);color:#fff;font-size:.72rem;letter-spacing:.1em}
+.flex-day-title small{color:#637977;font-size:.82rem;font-weight:500}
+.flex-day-open{margin-left:auto;padding:6px 11px;border:1px solid var(--route-color);border-radius:8px;background:#fff;color:var(--route-color);font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.optional-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px;align-items:start}
+.optional-place-card{max-width:none;scroll-margin-top:calc(var(--day-nav-h,96px) + 14px)}
+.optional-place-card + .optional-place-card{margin-top:0}
+.flex-card-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.flex-code{padding:4px 9px;border:0;border-radius:7px;background:#1f2a37;color:#ffe08a;font:inherit;font-size:.82rem;font-weight:800;line-height:1.3}
+button.flex-code{cursor:pointer}
+.flex-suggest{padding:3px 10px;border:1px solid var(--route-color);border-radius:99px;color:var(--route-color);font-size:.82rem;font-weight:800;line-height:1.4}
+.optional-place-card h3{margin-bottom:6px}
+.optional-place-card>div>p.flex-other{color:#637977;font-size:.84rem}
+.flex-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:6px}
+.flex-actions .locate-btn{margin-top:0}
+@media(max-width:600px){.optional-places{padding-top:44px}.flex-day-open{margin-left:0}}
+@media(max-width:480px){.optional-place-card{flex-direction:column;gap:12px}.optional-place-card>a{width:100%}.optional-place-card img{aspect-ratio:16/9}}
+
+/* 2026/12/02：紅葉現況。色塊是單一紅色由淺到深的四階（青葉→見頃），見頃已過用中性灰；每格都帶文字，不只靠顏色。 */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.koyo-lv1{background:#ee9b96;color:#3d0b0e}
+.koyo-lv2{background:#e06a66;color:#2b0507}
+.koyo-lv3{background:#c93b3d;color:#fff}
+.koyo-lv4{background:#96181f;color:#fff}
+.koyo-lv5{background:#6b7177;color:#fff}
+.koyo-chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.84rem;font-weight:800;line-height:1.5}
+.koyo-line{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin:8px 0 0;font-size:.82rem}
+.koyo-when{color:#637977}
+.optional-place-card>div>p.koyo-line{margin:0 0 10px;font-size:.84rem}
+.popup-koyo{margin:4px 0}
+.popup-koyo .koyo-chip{font-size:.78rem}
+.popup-koyo small{color:#637977}
+.koyo{padding:60px 0 0;scroll-margin-top:calc(var(--day-nav-h,96px) + 12px)}
+.koyo .section-heading strong{color:#173d3d}
+.koyo-card{margin-top:20px;padding:16px 22px 8px;background:#fff;border:1px solid #e3ebe5;border-radius:18px;box-shadow:var(--shadow)}
+.koyo-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid #eaf0ec;color:#506e65;font-size:.78rem}
+.koyo-legend strong{color:#173d3d}
+.koyo-legend .koyo-cell{width:24px}
+.koyo-row{display:grid;grid-template-columns:minmax(170px,.9fr) minmax(260px,1.7fr) auto;gap:10px 26px;align-items:start;padding:16px 0;border-top:1px solid #eaf0ec}
+.koyo-row:first-child{border-top:0}
+.koyo-row h3{margin:0 0 6px;font-size:1rem;color:#173d3d}
+.koyo-visits{display:flex;flex-wrap:wrap;gap:5px 12px;color:#637977;font-size:.8rem}
+.koyo-visit{display:inline-flex;align-items:center;gap:6px}
+.koyo-code{padding:3px 8px;border:0;border-radius:12px;background:var(--route-color,#39785f);color:#fff;font:inherit;font-size:.72rem;font-weight:800;line-height:1.4;cursor:pointer}
+.koyo-code.is-flex{border-radius:6px;background:#1f2a37;color:#ffe08a}
+.koyo-code.is-focus{background:#ffd60a;color:#111;box-shadow:0 0 0 2px #111}
+.koyo-code:focus-visible{outline:2px solid #111;outline-offset:2px}
+.koyo-now-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.koyo-now-head .koyo-when{font-size:.8rem}
+.koyo-notes{margin:7px 0 0;color:#33564e;font-size:.88rem;line-height:1.6}
+.koyo-now small{display:block;margin-top:4px;color:#789088;font-size:.74rem;line-height:1.5}
+.koyo-differs{margin:8px 0 0;padding:8px 10px;border-left:3px solid #d68458;background:#fff3e9;color:#86512f;font-size:.82rem;line-height:1.6}
+.koyo-history{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.koyo-history .text-link{font-size:.76rem}
+.koyo-strip{display:flex;gap:2px;margin:0;padding:0;list-style:none}
+.koyo-strip li{display:flex;flex-direction:column;align-items:center;gap:3px;width:34px}
+.koyo-cell{display:grid;place-items:center;width:100%;height:24px;border-radius:4px;font-size:.72rem;font-weight:800}
+.koyo-strip small{color:#789088;font-size:.62rem;white-space:nowrap}
+.koyo-links{margin-top:8px}
+.koyo-links small{display:block;margin-top:4px;color:#637977;font-size:.76rem;line-height:1.5}
+.koyo-source{margin:0;padding:0 0 10px;color:#637977;font-size:.78rem;line-height:1.7}
+@media(max-width:1000px){.koyo-row{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}.koyo-history{grid-column:1/-1}}
+@media(max-width:600px){.koyo{padding-top:44px}.koyo-card{padding:14px 15px 6px}.koyo-row{grid-template-columns:1fr;gap:9px}.koyo-history{grid-column:auto;align-items:stretch}.koyo-strip{width:100%;max-width:340px}.koyo-strip li{flex:1 1 0;width:auto;min-width:0}}

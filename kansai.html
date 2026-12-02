@@ -8,20 +8,21 @@
   <title>京阪・名古屋旅行手冊 | 2026.12.04—12.09</title>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/style.css?v=20261130c">
+  <link rel="stylesheet" href="assets/style.css?v=20261202c">
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="assets/vendor/maplibre/maplibre-gl.js" defer></script>
   <script src="assets/vendor/maplibre/leaflet-maplibre-gl.js" defer></script>
   <script src="assets/dealers.js?v=20261124" defer></script>
-  <script src="assets/itinerary.js?v=20261130a" defer></script>
+  <script src="assets/itinerary.js?v=20261202a" defer></script>
   <script src="assets/transport.js?v=20261130a" defer></script>
-  <script src="assets/parking.js?v=20261130e" defer></script>
+  <script src="assets/parking.js?v=20261202b" defer></script>
   <script src="assets/schedule.js?v=20261127a" defer></script>
-  <script src="assets/optional-places.js?v=20261130e" defer></script>
+  <script src="assets/optional-places.js?v=20261202b" defer></script>
+  <script src="assets/koyo.js?v=20261202c" defer></script>
   <script src="assets/photos.js?v=20261127a" defer></script>
   <script src="assets/routes.js?v=20261125" defer></script>
   <script src="assets/routes-extra.js?v=20261127a" defer></script>
-  <script src="assets/app.js?v=20261130d" defer></script>
+  <script src="assets/app.js?v=20261202c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到行程內容</a>
@@ -56,16 +57,23 @@
       <section class="map-panel panel" aria-labelledby="map-title">
         <div class="panel-heading"><div><span class="kicker">ROUTE MAP</span><h2 id="map-title">旅程總覽</h2></div><span class="map-badge">MAP</span></div>
         <p class="map-intro" id="map-intro">六天路線一次看，選擇日期可查看當天的景點順序。</p>
-        <div id="map" class="map" aria-label="行程地圖"></div>
+        <div class="map-frame">
+          <div id="map" class="map" aria-label="行程地圖"></div>
+          <button id="map-return" class="map-return" type="button" hidden>↩ 回到剛才閱讀的位置</button>
+        </div>
         <p id="map-fallback" class="map-fallback" role="status" hidden>地圖底圖暫時無法載入；景點、路線標記和下方的 Google 地圖連結仍可使用。請確認網路連線後重新整理。</p>
-        <div id="map-stops" class="map-stops" aria-label="當日景點順序" hidden></div>
+        <div id="map-stops" class="map-stops" aria-label="當日景點順序與順路的彈性景點" hidden></div>
         <div id="map-days" class="map-days" aria-label="各日路線與區域" hidden></div>
         <div id="map-legend" class="map-legend"></div>
         <p id="map-missing" class="map-missing" hidden></p>
-        <p class="map-caption">相近標記會合併，點選可看全部編號，放大地圖可分開。實線為道路參考；虛線為大眾運輸或待確認路段示意，實際路線請以導航及當日班次為準。</p>
+        <p class="map-caption">點任何一站或彈性景點，地圖會移到那裡，標記變成黃色並閃爍。深色方形的「彈N」是彈性景點。相近標記會合併，點選可看全部編號，放大地圖可分開。實線為道路參考；虛線為大眾運輸或待確認路段示意，實際路線請以導航及當日班次為準。</p>
       </section>
       <section id="itinerary" class="itinerary" aria-live="polite"></section>
     </div>
+
+    <section class="koyo" id="koyo" aria-labelledby="koyo-title"></section>
+
+    <section class="optional-places" id="optional-places" aria-labelledby="optional-places-title"></section>
 
     <section class="practical" id="practical" aria-labelledby="practical-title">
       <div class="section-heading"><div><div class="kicker">BEFORE YOU GO</div><h2 id="practical-title">旅程資訊</h2><p>航班、住宿與租車重點，出發前再核對一次。</p></div></div>

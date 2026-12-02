@@ -1,4 +1,5 @@
 /* 已於 2026-11-23 對照去趣各日的景點順序及時間；12/5 與 12/6 依使用者指示交換。 */
+/* hours 會以紅色粗體顯示在該站；只填手冊內已查核過的時間，hoursLabel 可改掉預設的「營業時間」字樣。 */
 window.TRIP_PLACES = {
  kix:{name:'關西國際機場',query:'関西国際空港 第1ターミナル',coord:[34.4343322,135.2441973]},
  airportStation:{name:'關西空港站',query:'関西空港駅',coord:[34.4358892,135.243459]},
@@ -13,34 +14,34 @@ window.TRIP_PLACES = {
  tobita:{name:'飛田新地',query:'飛田会館 飛田新地 大阪市西成区山王3-1-13',coord:[34.6440745,135.5063879],approx:true},
  hanshin:{name:'阪神競馬場',query:'阪神競馬場 宝塚市駒の町1-1',coord:[34.7789941,135.3611273],website:'https://www.jra.go.jp/facilities/race/hanshin/'},
  lawson:{name:'Lawson Miyazu Yura',query:'Lawson Miyazu Yura 京都府宮津市由良221-2',coord:[35.5079573,135.2836731]},
- viewland:{name:'飛龍觀回廊',query:'天橋立ビューランド 飛龍観',coord:[35.552395,135.1815922]},
+ viewland:{name:'飛龍觀回廊',query:'天橋立ビューランド 飛龍観',coord:[35.552395,135.1815922],hoursLabel:'吊椅・單軌末班',hours:'冬季上山：吊椅 16:30、單軌 16:20；吊椅下山 16:50'},
  viewlandBase:{name:'天橋立 View Land 山麓站',query:'天橋立ビューランド 山麓駅',coord:[35.5557202,135.1839285]},
  chion:{name:'智恩寺',query:'智恩寺 天橋立',coord:[35.5578771,135.1845313]},
- inecafe:{name:'Ine Cafe',query:'INE CAFE 伊根町',coord:[35.6739163,135.2907332],website:'https://www.ine-kankou.jp/taste/ine-cafe'},
+ inecafe:{name:'Ine Cafe',query:'INE CAFE 伊根町',coord:[35.6739163,135.2907332],website:'https://www.ine-kankou.jp/taste/ine-cafe',hours:'17:00 關門（16:30 最後點餐）'},
  ine:{name:'伊根舟屋',query:'伊根の舟屋',coord:[35.6749398,135.2894367],approx:true},
- funaya:{name:'舟屋食堂',query:'舟屋食堂 伊根',coord:[35.6758875,135.2879229],approx:true,website:'https://www.ine-kankou.jp/taste/funayasyokudou'},
+ funaya:{name:'舟屋食堂',query:'舟屋食堂 伊根',coord:[35.6758875,135.2879229],approx:true,website:'https://www.ine-kankou.jp/taste/funayasyokudou',hours:'16:00 關門（午餐 14:45 最後點餐）'},
  ikko:{name:'Ikkō 一耕の宿 8',query:'Shiki Homes Ikkō 一耕の宿 8 京都市東山区上馬町540-8',coord:[34.9917056,135.7787873]},
- nishiki:{name:'錦市場',query:'錦市場 京都市中京区',coord:[35.0050244,135.7655699],website:'https://www.kyoto-nishiki.or.jp/stores/'},
- shorinji:{name:'勝林寺',query:'勝林寺 京都市東山区本町15丁目795',coord:[34.9800511,135.7737036],website:'https://shourin-ji.org/schedule1/'},
+ nishiki:{name:'錦市場',query:'錦市場 京都市中京区',coord:[35.0050244,135.7655699],website:'https://www.kyoto-nishiki.or.jp/stores/',hours:'各店不同，多數約 09:00–10:00 開門'},
+ shorinji:{name:'勝林寺',query:'勝林寺 京都市東山区本町15丁目795',coord:[34.9800511,135.7737036],website:'https://shourin-ji.org/schedule1/',hoursLabel:'參拜時間',hours:'12/8 寫經・寫佛 10:30–14:00、坐禪 12:30；10:00 一般參拜是否開放待確認'},
  inari:{name:'伏見稻荷大社',query:'伏見稲荷大社',coord:[34.9675192,135.7797101]},
  kitano:{name:'北野天滿宮',query:'北野天満宮',coord:[35.0304752,135.7349176]},
  kiyomizu:{name:'清水寺',query:'清水寺 京都',coord:[34.994303,135.7844389]},
  yasaka:{name:'京都八坂神社',query:'八坂神社 京都',coord:[35.0036027,135.7782611]},
  kifune:{name:'貴船神社',query:'貴船神社 京都',coord:[35.1218892,135.7629362]},
- kurama:{name:'鞍馬寺',query:'鞍馬寺 仁王門 京都',coord:[35.1143059,135.7729585]},
+ kurama:{name:'鞍馬寺',query:'鞍馬寺 仁王門 京都',coord:[35.1143059,135.7729585],hoursLabel:'參拜時間',hours:'一般參拜至 16:15'},
  delta:{name:'鴨川三角洲',query:'鴨川デルタ 京都',coord:[35.0301227,135.7717415]},
- juso:{name:'淀川つつみ市 ミナモ十三 屋台村テイクアウト',query:'ミナモ十三 屋台村',coord:[34.7182828,135.4867807],approx:true,website:'https://minamo-juso.com/'},
+ juso:{name:'淀川つつみ市 ミナモ十三 屋台村テイクアウト',query:'ミナモ十三 屋台村',coord:[34.7182828,135.4867807],approx:true,website:'https://minamo-juso.com/',hours:'多數攤位平日 14:00 或更晚開店'},
  umeda:{name:'大阪梅田（阪急）',query:'大阪梅田駅 阪急',coord:[34.7054194,135.4983721]},
  links:{name:'LINKS UMEDA',query:'LINKS UMEDA',coord:[34.7044504,135.4961926]},
  pokemonOsaka:{name:'寶可夢中心大阪店',query:'ポケモンセンターオーサカ 大阪市北区梅田3-1-1 ルクア サウス 13F',coord:[34.7018579,135.4964699],website:'https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/'},
  yodobashi:{name:'友都八喜相機多媒體 梅田店',query:'ヨドバシカメラ マルチメディア梅田',coord:[34.7044504,135.4961926],approx:true},
  lucua:{name:'LUCUA Osaka',query:'LUCUA Osaka',coord:[34.7027134,135.494765],approx:true},
  omo:{name:'關西機場 OMO 酒店 by 星野集團',query:'OMO5関西空港 by 星野リゾート',coord:[34.4103473,135.3009275]},
- outlet:{name:'臨空城 Outlet',query:'りんくうプレミアムアウトレット',coord:[34.406291,135.2952273],website:'https://www.premiumoutlets.co.jp/rinku/information/info216.html'},
+ outlet:{name:'臨空城 Outlet',query:'りんくうプレミアムアウトレット',coord:[34.406291,135.2952273],website:'https://www.premiumoutlets.co.jp/rinku/information/info216.html',hours:'一般商店 20:00 關門'},
  kyotoStation:{name:'京都站',query:'京都駅 新幹線',coord:[34.9861909,135.7600629]},
  nagoyaStation:{name:'名古屋站',query:'名古屋駅 新幹線',coord:[35.172602,136.882131]},
  fukiage:{name:'吹上站',query:'名古屋市営地下鉄 吹上駅',coord:[35.1598159,136.9352607]},
- hall:{name:'吹上 Hall・名古屋展場',query:'吹上ホール 名古屋市千種区吹上2-6-3',coord:[35.158231,136.929696]}
+ hall:{name:'吹上 Hall・名古屋展場',query:'吹上ホール 名古屋市千種区吹上2-6-3',coord:[35.158231,136.929696],hoursLabel:'展覽開放',hours:'12/6（日）11:00–16:00'}
 };
 // time 與 leg 保留原行程紀錄；畫面及地圖的實際預估時間統一由 schedule.js 計算。
 const stop = (place,time,leg='',note='') => ({place,time,leg,note});
