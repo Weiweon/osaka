@@ -1,5 +1,66 @@
 /* 實景照片、來源及授權；訂房圖片僅裁切顯示本機截圖中的住宿照片。 */
 window.TRIP_PHOTOS = {
+  "ryoanji": {
+    "src": "assets/places/ryoanji.jpg",
+    "caption": "龍安寺的寺門與秋楓",
+    "alt": "龍安寺楓葉與寺門的資料照片",
+    "author": "くろふね",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%BE%8D%E5%AE%89%E5%AF%BA%E3%81%AE%E7%B4%85%E8%91%8901.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "obaiin": {
+    "src": "assets/places/obaiin.jpg",
+    "caption": "大德寺黃梅院庭園入口",
+    "alt": "黃梅院庭園入口，季節資料照",
+    "author": "Hyppolyte de Saint-Rambert",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Obaiin_Daitokuji_(Kita-Ku_Kyoto)_SubTemple_hdsr_S5_14.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "eikando": {
+    "src": "assets/places/eikando.jpg",
+    "caption": "永觀堂的寺院與紅葉（日間資料照）",
+    "alt": "紅葉環繞永觀堂的寺院建築",
+    "author": "lumoplank",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eikando,_Kyoto_-_Eikando7353.jpg",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "pokemonKyoto": {
+    "src": "assets/places/pokemon-kyoto.webp",
+    "caption": "寶可夢中心京都店",
+    "alt": "寶可夢中心京都店的鳳王與皮卡丘展示",
+    "author": "寶可夢中心官方網站",
+    "source": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto/"
+  },
+  "nintendoKyoto": {
+    "src": "assets/places/nintendo-kyoto.jpg",
+    "caption": "Nintendo KYOTO",
+    "alt": "京都任天堂商店的角色商品陳列",
+    "author": "IagoQnsi",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Kyoto_(PXL_20231226_063719920).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "keizaiParking": {
+    "src": "assets/places/keizai-parking.jpg",
+    "caption": "京都經濟中心外觀，停車場在地下",
+    "alt": "四條烏丸的京都經濟中心大樓外觀",
+    "author": "KCCI＿Kyoto",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E7%B5%8C%E6%B8%88%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%A4%96%E8%A6%B3.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "shimogamo": {
+    "src": "assets/places/shimogamo.jpg",
+    "caption": "下鴨神社樓門（資料照）",
+    "alt": "下鴨神社朱紅色樓門",
+    "author": "Immanuelle",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shimogamo_Shrine-83.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
   "nishiki": {
     "src": "assets/places/nishiki.jpg",
     "caption": "錦市場（2026 年資料照）",
@@ -318,3 +379,11 @@ window.TRIP_PHOTOS = {
     "source": "https://hoshinoresorts.com/ja/hotels/omokansaiairport/"
   }
 };
+
+(() => {
+  const photos=window.TRIP_PHOTOS;
+  photos.nagoyaMeal={src:'assets/places/nagoya-inou-bento.jpg',alt:'稻生 ESCA 店的鰻魚三吃外帶便當',caption:'稻生・鰻魚三吃便當',author:'ESCA 地下街外帶特集',source:window.TRIP_NAGOYA_MEAL.menu};
+  photos.tsurumai={src:'assets/places/tsurumai.jpg',alt:'名古屋 JR 鶴舞站公園側站房',caption:'JR 鶴舞站公園側（2019 年）',author:'HQA02330',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/',source:'https://commons.wikimedia.org/wiki/File:JR-Tsurumai-station-building.jpg'};
+  const airportMaps='https://prtimes.jp/main/html/rd/p/000000422.000045236.html';
+  for(const [id,file,caption] of [['kixRefund','kix-customs-t1-4f','T1 4F 海關審核機位置'],['kixCash','kix-cash-t1-3f','T1 3F 出境後現金機位置']]) photos[id]={src:'assets/places/'+file+'.png',alt:caption,caption,floorMap:true,author:'關西機場官方樓層圖',source:airportMaps};
+})();

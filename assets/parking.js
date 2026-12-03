@@ -130,14 +130,14 @@ window.TRIP_PARKING = {
         "name": "うまモンminiパーキング",
         "query": "34.99176665,135.77825971",
         "rate": "08:00–20:00 每 30 分鐘 ¥200，日間最高 ¥1,200；20:00–翌日 08:00 每 60 分鐘 ¥200，夜間最高 ¥500。",
-        "note": "在住宿同一街區，僅 2 位。若 12/7 約 20:32 停到 12/8 下午，兩個時段合計約 ¥1,700。",
+        "note": "在住宿同一街區，僅 2 位。若 12/7 約 21:40 停到 12/8 下午，兩個時段合計約 ¥1,700。",
         "source": "https://concept-kyoto.com/searchs/timepark/detail/?pno=1241"
       },
       {
         "name": "いまくまのパーキング",
         "query": "34.98798305,135.77929467",
         "rate": "08:00–20:00 每 30 分鐘 ¥100，日間最高 ¥600；20:00–翌日 08:00 每 60 分鐘 ¥100，夜間最高 ¥300。",
-        "note": "位於住宿南側的今熊野日吉町，4 個車位。若 12/7 約 20:32 停到 12/8 下午，兩段合計約 ¥900。",
+        "note": "位於住宿南側的今熊野日吉町，4 個車位。若 12/7 約 21:40 停到 12/8 下午，兩段合計約 ¥900。",
         "source": "https://concept-kyoto.com/searchs/timepark/detail/?pno=570"
       }
     ]
@@ -182,8 +182,50 @@ window.TRIP_PARKING = {
       }
     ]
   },
+  "shimogamo": {
+    "checked": "2026/12/02",
+    "note": "西停車場位於神社西側；參拜後可步行至鴨川三角洲，再步行回來取車，費用按實際停車時間累計。祭典期間規則可能調整。",
+    "source": "https://www.shimogamo-jinja.or.jp/access",
+    "lots": [
+      {
+        "name": "下鴨神社 西駐車場",
+        "query": "下鴨神社 西駐車場 京都市左京区下鴨泉川町59",
+        "rate": "最初 1 小時 ¥500，之後每 30 分 ¥300。",
+        "note": "神社西側，官方列 24 小時營業，祭典可能變動；露營車不能停放。",
+        "source": "https://www.shimogamo-jinja.or.jp/access"
+      },
+      {
+        "name": "タイムズ下鴨神社南",
+        "query": "タイムズ下鴨神社南 京都市左京区",
+        "rate": "每 40 分 ¥220，停車後 24 小時最高 ¥880。",
+        "note": "附近收費停車場，費率與空位以入口標示為準。",
+        "source": "https://times-info.net/P26-kyoto/C103/park-detail-BUK0046946/"
+      }
+    ]
+  },
+  "eikando": {
+    "checked": "2026/12/02",
+    "note": "11/11–12/6 寺方禁止私家車駛入或停於境內，建議搭公共交通；開車可停下列獨立停車場後步行。",
+    "source": "https://www.eikando.or.jp/haikan.html",
+    "lots": [
+      {
+        "name": "京都市岡崎公園駐車場",
+        "query": "京都市岡崎公園駐車場 京都市左京区岡崎最勝寺町63",
+        "rate": "08:00–20:00 每 30 分 ¥300；入庫後 24 小時上限平日 ¥1,200、週末假日 ¥1,800。",
+        "note": "永觀堂官方建議的公營停車場，停車後須步行。",
+        "source": "https://kyotopublic.or.jp/parking/search/detail/e3051111-f3b9-4cf7-a311-55736ab68b9b"
+      },
+      {
+        "name": "タイムズ南禅寺",
+        "query": "タイムズ南禅寺 京都市左京区南禅寺草川町70",
+        "rate": "07:00–19:00 每 15 分 ¥400；19:00–翌日 07:00 每 60 分 ¥100。",
+        "note": "30 個車位，24 小時營業，停車後須步行；費率依入口標示。",
+        "source": "https://times-info.net/P26-kyoto/C103/park-detail-BUK0035766/"
+      }
+    ]
+  },
   "nishiki": {
-    "note": "想在 10:00 開始逛，可先停 24 小時開放的四条烏丸，再步行到市場西側。市場自營停車場 10:00 才開門，適合稍晚抵達時使用。",
+    "note": "12/7 車留在京都經濟中心，從寶可夢中心步行到市場。若另擇一日前來，可選下列市場周邊停車場。",
     "lots": [
       {
         "name": "タイムズ四条烏丸",
@@ -342,7 +384,7 @@ window.TRIP_PARKING = {
   },
   "nintendoKyoto": {
     "checked": "2026/12/02",
-    "note": "逛錦市場時車可以留在原停車處，步行約 6 分鐘過來。若直接開車到高島屋，可用下列兩處。高島屋消費滿 ¥5,000 可免費停 2 小時，任天堂商店的消費是否計入請向店員確認。",
+    "note": "12/7 車留在京都經濟中心，逛完錦市場步行到高島屋，13:00 後步行回去取車。若直接開車到高島屋，可用下列兩處。高島屋消費滿 ¥5,000 可免費停 2 小時，請確認任天堂商店消費可否折抵。",
     "source": "https://www.takashimaya.co.jp/kyoto/departmentstore/access/",
     "lots": [
       {
@@ -363,7 +405,7 @@ window.TRIP_PARKING = {
   },
   "pokemonKyoto": {
     "checked": "2026/12/02",
-    "note": "寶可夢中心在京都經濟中心 2 樓。逛錦市場時車可以留在原停車處，步行約 11 分鐘過來；若直接開車來，下列兩處最近。兩處都沒查到寶可夢中心的消費折抵。",
+    "note": "12/7 先在京都經濟中心地下停車，搭電梯上 2 樓進寶可夢中心，接著步行逛錦市場、Nintendo KYOTO。13:00 離店後走回同一車場。兩處停車均按一般費率估算。",
     "source": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto/",
     "lots": [
       {
@@ -424,24 +466,47 @@ window.TRIP_PARKING = {
       }
     ]
   },
-  "rentalExample": {
-    "note": "Toyota 臨空城站前店是原手冊的還車範例，請直接開到訂單指定門市交車。若提前抵達需要等候，附近可暫停下列兩處，還車仍須回門市完成。",
-    "source": "https://www.r-shinosaka.jp/shop/009/",
+  "shorinji": {
+    "checked": "2026/12/03",
+    "source": "https://shourin-ji.org/",
+    "note": "秋季特別參拜至 12/6，寺方公告期間內不提供汽車停車，請搭公共交通到東福寺站，再步行約 8 分鐘。其他期間寺方也表示車位有限。若自駕，以下兩處需步行入寺。",
     "lots": [
       {
-        "name": "KF-Park りんくうタウン",
-        "query": "34.408508,135.301244",
-        "rate": "每 30 分 ¥100，每 24 小時最高 ¥500。",
-        "note": "位於松原 3 丁目，41 個車位。備妥現金零錢，導航使用營運方標示的位置。",
-        "source": "https://www.kanden-fa.co.jp/parking/parking.html?x=osaka&p=KF-Park%20%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E3%82%BF%E3%82%A6%E3%83%B3"
+        "name": "エコロパーク 東福寺第3駐車場",
+        "query": "エコロパーク 東福寺第3駐車場 京都市東山区泉涌寺五葉ノ辻町13-2",
+        "rate": "每 25 分 ¥220。24 小時上限平日 ¥1,000、週末假日 ¥700、活動日 ¥1,200。18:00–08:00 夜間上限 ¥300。",
+        "note": "15 格。活動日適用哪一組上限，請看入口公告。",
+        "source": "https://service.ecolocity.co.jp/park/coin-parking/5699/"
       },
       {
-        "name": "NPC24Hりんくうタウン第3パーキング",
-        "query": "NPC24Hりんくうタウン第3パーキング 泉佐野市りんくう往来北1-9",
-        "rate": "每 30 分 ¥100，每 24 小時最高 ¥700。",
-        "note": "位於臨空城站旁，從 OMO 出發可先在這裡等候，再把車開去門市。",
-        "source": "https://hoshinoresorts.com/ja/hotels/omokansaiairport/access/"
+        "name": "三井のリパーク 東福寺駅前",
+        "query": "三井のリパーク 東福寺駅前 京都市東山区本町12丁目228-23",
+        "rate": "10/31–12/14 紅葉特別費率為每 30 分 ¥500，無當日上限。",
+        "note": "東福寺站前，4 格，24 小時可進出。由車站步行至寺方約 8 分鐘。",
+        "source": "https://www.repark.jp/parking_user/time/result/detail/?park=REP0025942"
+      }
+    ]
+  },
+  "katsuoji": {
+    "checked": "2026/12/03",
+    "source": "https://www.city.minoh.lg.jp/kankou/ippoutsuukoukisei2024.html",
+    "note": "12/5、12/6 必須預約寺院車位。這兩天 09:00–18:00 府道 43 號的山荘風の杜至水壩下三岔路口僅能往北上山。回程依管制路線下山。若沒有車位，可改停箕面萱野站並轉搭巴士。",
+    "lots": [
+      {
+        "name": "勝尾寺 マイカー専用駐車場",
+        "query": "勝尾寺 駐車場 大阪府箕面市粟生間谷2914-1",
+        "rate": "普通車約 ¥1,000／2 小時，延長收費依現場標示。",
+        "note": "週末和指定日須由寺方頁面預約，無預約不能駛入。一般平日可直接入場，滿位時不得在山路排隊。",
+        "source": "https://katsuo-ji-temple.or.jp/access/index.php#08"
+      },
+      {
+        "name": "みのおキューズモール CENTER 駐車場（箕面萱野站）",
+        "query": "みのおキューズモール CENTER駐車場 箕面市西宿1-15-30",
+        "rate": "平日前 2 小時、週末前 1 小時免費，之後每 30 分 ¥200。平日當天上限 ¥1,000。",
+        "note": "車停山下，走至箕面萱野站巴士總站換乘阪急巴士 30 系統，單程約 20–25 分鐘，另計候車與車資。",
+        "source": "https://qs-mall.jp/minoh/access/"
       }
     ]
   }
 };
+window.TRIP_PARKING.keizaiParking = window.TRIP_PARKING.pokemonKyoto;

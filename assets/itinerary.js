@@ -4,9 +4,8 @@ window.TRIP_PLACES = {
  kix:{name:'關西國際機場',query:'関西国際空港 第1ターミナル',coord:[34.4343322,135.2441973]},
  airportStation:{name:'關西空港站',query:'関西空港駅',coord:[34.4358892,135.243459]},
  rinkuStation:{name:'臨空城站',query:'りんくうタウン駅',coord:[34.410716,135.299559]},
- rentalExample:{name:'Toyota 臨空城站前店（示範）',query:'トヨタレンタカー りんくうタウン駅前店 泉佐野市松原 2-6-36',coord:[34.4072374,135.3049977],approx:true},
  otori:{name:'大鳥大社',query:'大鳥大社 堺市',coord:[34.5362031,135.4605455]},
- bakuro:{name:'DOYANEN HOTELS BAKURO',query:'DOYANEN HOTELS BAKURO',coord:[34.6465619,135.4995809]},
+ bakuro:{name:'BAKURO - DOYANEN HOTELS',query:'DOYANEN HOTELS BAKURO',coord:[34.6465619,135.4995809]},
  glico:{name:'固力果跑跑人',query:'道頓堀グリコサイン',coord:[34.668926,135.5010546]},
  shinsaibashi:{name:'心齋橋筋商店街',query:'心斎橋筋商店街',coord:[34.6706744,135.5013256]},
  maruhana:{name:'和食自助餐廳 心齋橋 丸花',query:'蟹屋 丸花 心斎橋',coord:[34.6718408,135.5025668],approx:true},
@@ -22,10 +21,12 @@ window.TRIP_PLACES = {
  funaya:{name:'舟屋食堂',query:'舟屋食堂 伊根',coord:[35.6758875,135.2879229],approx:true,website:'https://www.ine-kankou.jp/taste/funayasyokudou',hours:'16:00 關門（午餐 14:45 最後點餐）'},
  ikko:{name:'Ikkō 一耕の宿 8',query:'Shiki Homes Ikkō 一耕の宿 8 京都市東山区上馬町540-8',coord:[34.9917056,135.7787873]},
  nishiki:{name:'錦市場',query:'錦市場 京都市中京区',coord:[35.0050244,135.7655699],website:'https://www.kyoto-nishiki.or.jp/stores/',hours:'各店不同，多數約 09:00–10:00 開門'},
+ shimogamoParking:{name:'下鴨神社西停車場',query:'下鴨神社 西駐車場 京都市左京区下鴨泉川町59',coord:[35.0389778,135.7730068]},
+ shimogamo:{name:'下鴨神社',query:'下鴨神社 京都市左京区下鴨泉川町59',coord:[35.0389778,135.7730068],website:'https://www.shimogamo-jinja.or.jp/',hours:'樓門 06:30–17:00；河合社 16:30 關門'},
  shorinji:{name:'勝林寺',query:'勝林寺 京都市東山区本町15丁目795',coord:[34.9800511,135.7737036],website:'https://shourin-ji.org/schedule1/',hoursLabel:'參拜時間',hours:'12/8 寫經・寫佛 10:30–14:00、坐禪 12:30；10:00 一般參拜是否開放待確認'},
  inari:{name:'伏見稻荷大社',query:'伏見稲荷大社',coord:[34.9675192,135.7797101]},
  kitano:{name:'北野天滿宮',query:'北野天満宮',coord:[35.0304752,135.7349176]},
- kiyomizu:{name:'清水寺',query:'清水寺 京都',coord:[34.994303,135.7844389]},
+ kiyomizu:{name:'清水寺（仁王門）',query:'清水寺 仁王門 京都',coord:[34.994917,135.783707]},
  yasaka:{name:'京都八坂神社',query:'八坂神社 京都',coord:[35.0036027,135.7782611]},
  kifune:{name:'貴船神社',query:'貴船神社 京都',coord:[35.1218892,135.7629362]},
  kurama:{name:'鞍馬寺',query:'鞍馬寺 仁王門 京都',coord:[35.1143059,135.7729585],hoursLabel:'參拜時間',hours:'一般參拜至 16:15'},
@@ -40,72 +41,94 @@ window.TRIP_PLACES = {
  outlet:{name:'臨空城 Outlet',query:'りんくうプレミアムアウトレット',coord:[34.406291,135.2952273],website:'https://www.premiumoutlets.co.jp/rinku/information/info216.html',hours:'一般商店 20:00 關門'},
  kyotoStation:{name:'京都站',query:'京都駅 新幹線',coord:[34.9861909,135.7600629]},
  nagoyaStation:{name:'名古屋站',query:'名古屋駅 新幹線',coord:[35.172602,136.882131]},
- fukiage:{name:'吹上站',query:'名古屋市営地下鉄 吹上駅',coord:[35.1598159,136.9352607]},
+ tsurumai:{name:'JR 鶴舞站（公園口）',query:'JR 鶴舞駅 公園口 名古屋',coord:[35.15574,136.91679]},
  hall:{name:'吹上 Hall・名古屋展場',query:'吹上ホール 名古屋市千種区吹上2-6-3',coord:[35.158231,136.929696],hoursLabel:'展覽開放',hours:'12/6（日）11:00–16:00'}
 };
-// time 與 leg 保留原行程紀錄；畫面及地圖的實際預估時間統一由 schedule.js 計算。
-const stop = (place,time,leg='',note='') => ({place,time,leg,note});
-const boundary = (place,time,note='') => ({place,time,note});
+Object.assign(window.TRIP_PLACES, {
+  rentalKix:{name:'Toyota 租車・關西空港店',query:'トヨタレンタカー 関西空港店 エアロプラザ1F',coord:[34.4362827,135.2424838],hours:'08:00–20:00',website:'https://www.r-shinosaka.jp/shop/kansaikukou/'},
+  rentalIzumisano:{name:'Toyota 租車・泉佐野店',query:'トヨタレンタカー 泉佐野店 泉佐野市松原1-2990-1',coord:[34.403434,135.302206],hours:'08:00–20:00',website:'https://lp.trlosaka.co.jp/rent/030-s-izumisano/'},
+  gojozaka:{name:'五條坂・下車步行處',query:'五条坂 バス停 京都',coord:[34.99436,135.77663]},
+  keizaiParking:{name:'京都經濟中心地下停車場',query:'くるっとパーク京都経済センター',coord:[35.00268,135.75843]},
+  kixRefund:{name:'關西機場 T1・4F 退稅審核',query:'関西国際空港 第1ターミナル 国際線出発 4階',coord:[34.4353,135.2439],approx:true,website:'https://www.customs.go.jp/kaigairyoko/taxrefund/map.htm'},
+  kixCash:{name:'關西機場 T1・3F 現金退稅',query:'CASH JAPAN 関西空港 第1ターミナル 国際線出国後 3F',coord:[34.4346,135.2453],approx:true,website:'https://prtimes.jp/main/html/rd/p/000000422.000045236.html'}
+});
+for (const [id, p] of Object.entries(window.TRIP_PROMOTED)) {
+  window.TRIP_PLACES[id] = {name:p.name,query:p.query,coord:p.coord,approx:p.approx,website:p.website,hours:p.hoursLabel,hoursLabel:'開放時間'};
+}
+window.TRIP_PLACES.nagoyaMeal = window.TRIP_NAGOYA_MEAL;
+const visit = (place, note='', timing={}) => ({place,note,...timing});
+const start = (place,note) => visit(place,note,{role:'start'});
+const end = (place,note) => visit(place,note,{role:'end'});
+const info = text => ({type:'info',text});
+const warning = text => ({type:'warning',text});
+const seaCoast = [
+  visit('lawson','在宮津由良休息、補給。晚餐建議先準備，伊根兩間餐廳都較早收店。'),
+  visit('viewland','冬季吊椅最後上山 16:30、下山 16:50。上下山各約 6 分鐘，購票與排隊另計。'),
+  visit('chion','由山麓站步行前往，參拜後回原停車場取車。'),
+  visit('inecafe','最後點餐 16:30、17:00 關店。依表抵達已過點餐時間，一小時可留給海濱外景。'),
+  visit('ine','沿海邊步行看舟屋，留意天色及住戶私人區域。'),
+  visit('funaya','16:00 關門，午餐最後點餐 14:45。此時段可看外觀，晚餐請在其他營業店家解決。'),
+  end('ikko','回停車處取車後開往京都，抵達後入住。')
+];
+const meetup = '16:00 在清水寺仁王門會合';
+const kiyoEvening = [
+  visit('eikando','兩組一起賞夜楓。17:30 開始，20:30 最後入場、21:00 閉門。夜間票與日間票分開，夜間中學生以上 ¥1,000。',{stay:60,notBefore:'17:30'}),
+  end('ikko','一起搭巴士、步行返回京都住宿。')
+];
 window.TRIP_DAYS = [
- {date:'12/04',weekday:'五',index:1,title:'抵達關西，開始大阪散策',area:'關西機場 · 堺 · 大阪',color:'#df8065',summary:'關西機場 → 大鳥大社 → 大阪市區 → 飛田新地 → BAKURO',notes:[
-  {type:'info',text:'本日以 12:00 抵達機場行程點為計算起點；各站各停留 1 小時。原版手冊另有 13:00 臨空城取車與 19:30 丸花的規劃，請核對實際預約。'},
-  {type:'warning',text:'如果 12:00 才開始機場的 1 小時停留，13:00 才會離開機場，無法同時於 13:00 到臨空城門市取車。若丸花實際預約為 19:30，需等候入席，之後各站也會順延。'},
-  {type:'warning',text:'原版手冊的租車方案提醒備妥台灣駕照正本、合格日文譯本與護照；大鳥大社是否停留也請依實際行程確認。'}],stops:[
-  {...stop('kix','12:00','38 分｜去趣估計','航班預定 10:45 抵達；以 12:00 作行程計算起點，入境、領卡及實際出發時間依當天情況調整。'),pickup:true},stop('otori','13:38','24 分｜去趣估計'),stop('bakuro','15:02','25 分｜去趣估計'),stop('glico','16:27','4 分｜去趣估計'),stop('shinsaibashi','17:31','4 分｜去趣估計'),stop('maruhana','18:35','去趣列自訂 0 分｜實際交通待確認','若實際訂位為 19:30，須等到預約時間再用餐，後續時間會順延。'),stop('next','19:35'),boundary('tobita','晚間','不要拍攝店家、工作人員與路人，遵守現場指示。位置以飛田會館附近作為參考。'),boundary('bakuro','晚間返回住宿','回到 BAKURO，隔日退房後由停車處取車出發。') ]},
- {date:'12/05',weekday:'六',index:2,title:'阪神競馬・天橋立與伊根',area:'阪神 · 天橋立 · 伊根',color:'#4c9f99',summary:'BAKURO → 阪神競馬場 → 天橋立 → 伊根 → 京都住宿',notes:[
-  {type:'info',text:'依你的要求安排看完第 3 場，假設 11:10 從停車場開車離場；之後各景點各停留 1 小時。'},
-  {type:'warning',text:'照原順序與各站停留 1 小時計算，約 17:19 到 INE CAFE、19:27 到舟屋食堂。觀光協會資料分別列 17:00、16:00 關門；兩處都已過營業時間，無法按此順序用餐，需重新調整順序或停留時間。'},
-  {type:'warning',text:'往天橋立、伊根自駕請確認冬胎、路況與天氣；若道路不安全，請採原版手冊中的京都市區備案。'}],stops:[
-  boundary('bakuro','建議 07:55–08:00 出發','先退房並從住宿附近停車處取車；Google 地圖開車約 44 分，另預留車流、停車與入場時間。'),
-  {...boundary('hanshin','08:39','入場後先到展示圈看馬，安排看到預定 10:50 的第 3 場；假設 11:10 從停車場開車離開。停車、入場與實際發跑時間依當天狀況調整。'),raceInfo:true},
-  stop('lawson','08:00','24 分｜去趣估計'),stop('viewland','09:24','5 分｜去趣估計','上山與下山各按吊椅 6 分估算，購票、排隊及停車另計；冬季上山末班請以官方公告為準。'),stop('chion','10:29','39 分｜去趣估計'),stop('inecafe','12:08','7 分｜去趣估計','觀光協會列 17:00 關門、16:30 最後點餐，按原順序約 17:19 才到，需調整。'),stop('ine','13:15','2 分｜去趣估計'),stop('funaya','14:17','自駕約 2–3 小時｜補充粗估；去趣列 0 分','觀光協會列 16:00 關門、午餐最後點餐 14:45；按原順序約 19:27 到達，需調整或另覓用餐。'),boundary('ikko','晚間抵達住宿','抵達京都住宿；實際車流、停車及休息另計。')]},
- {date:'12/06',weekday:'日',index:3,title:'京都散策・分組的一天',area:'京都 ／ 名古屋',color:'#ce714e',summary:'西瓜、柏祥走京都；家偉前往名古屋展覽',notes:[
-  {type:'info',text:'依指示，西瓜、柏祥保留去趣原 12/5 的京都行程；家偉則前往名古屋。總覽同時顯示兩組，單日頁面可用按鈕切換。'},
-  {type:'info',text:'伏見稻荷與清水寺各安排 2 小時；清水寺參觀後另預留時間等家偉，預計在仁王門附近會合，再一起前往八坂神社及返回住宿。'},
-  {type:'warning',text:'家偉預估 15:56 到清水寺，兩組暫訂 16:20 一起離開；須依新幹線、巴士與步行實際狀況聯繫，會合位置先約在仁王門附近。'}],stops:[
-  boundary('ikko','07:30 出發','從住宿附近停車處取車，前往伏見稻荷；另計停車及步行。'),stop('inari','08:00','自駕約 35–55 分｜補充粗估；去趣列 0 分','若提前抵達，預留至 08:00 開始參觀，再停留 2 小時。'),stop('kitano','09:00','53 分｜去趣估計'),stop('ikko','10:53','約 10–20 分｜補充粗估；去趣列 0 分','依要求此中途站保留 1 小時；停好車後步行前往清水寺。'),stop('kiyomizu','13:20','','13:20–15:20 參觀 2 小時，之後可在清水坂附近活動並於仁王門附近等候家偉；預計 16:20 一起離開。'),stop('yasaka','16:36','','與家偉會合後一起前往八坂神社，再步行回住宿。'),boundary('ikko','返回住宿','三人一同返回京都住宿。')],
- alternate:{title:'家偉・名古屋玩具展',area:'京都 → 名古屋 → 京都',summary:'名古屋玩具展 3 小時 → 清水寺與京都組會合 → 一起回住宿',notes:[
-  {type:'warning',text:'名古屋場官方海報寫 11:00–16:00；目前未找到優先入場、票價及購票方式的明確公告。此方案推算約 09:48 到場僅是排隊緩衝，不能保證優先入場，請先向主辦方確認。'},
-  {type:'info',text:'展覽後搭新幹線回京都，再搭巴士到清水寺，預計 15:56 抵達仁王門附近與西瓜、柏祥會合；16:20 一起前往八坂神社，再回住宿。'},
-  {type:'warning',text:'時間為交通快照及轉乘緩衝推算，並非 12/6 已確認班次；若列車或巴士延誤，請先聯繫調整會合。若主辦方要求更早排隊，可能需要前一晚住名古屋。'}],stops:[
-  {place:'ikko',time:'建議 08:00 左右',note:'攜帶台灣零食與日本現金，依實際住宿地址出發。',leg:'計程車／公車約 15–30 分｜粗估'},
-  {place:'kyotoStation',time:'約 08:30',note:'搭東海道新幹線前往名古屋；查當天的 Nozomi／Hikari 班次。',leg:'新幹線約 35–50 分｜依車次'},
-  {place:'nagoyaStation',time:'約 09:15–09:45',note:'轉乘名古屋市營地下鐵櫻通線，往吹上站方向。',leg:'地下鐵約 15–20 分，另預留轉乘'},
-  {place:'fukiage',time:'約 09:45–10:15',note:'出站後步行至吹上 Hall；依現場指示及導航選出口。',leg:'步行約 5–10 分'},
-  {place:'hall',time:'09:48',note:'11:00 開放，預計參觀 3 小時至 14:00。入場與限量商品抽選屬不同程序，請確認各自規則。',leg:'回程步行至吹上站，搭地下鐵約 15–20 分至名古屋站'},
-  {place:'nagoyaStation',time:'活動後',note:'由吹上站搭櫻通線回名古屋站，轉乘新幹線。',leg:'新幹線約 35–50 分｜依車次'},
-  {place:'kyotoStation',time:'返抵京都後',note:'轉乘京都市巴士往清水寺；實際班次與候車時間出發前確認。',leg:'公車＋步行約 28 分'},
-  {place:'kiyomizu',time:'預計 15:56',note:'前往仁王門附近與西瓜、柏祥會合，預計 16:20 一起離開。若想進入付費參觀區，請另確認購票與時間。'},
-  {place:'yasaka',time:'會合後',note:'三人一起前往八坂神社，預留 1 小時。'},
-  {place:'ikko',time:'活動後返回住宿',note:'與西瓜、柏祥一起由八坂神社步行回京都住宿。'}]}
- },
- {date:'12/07',weekday:'一',index:4,title:'錦市場、貴船與鞍馬',area:'京都市區 · 貴船 · 大阪十三',color:'#78975e',summary:'京都住宿 → 錦市場 → 貴船・鞍馬 → 大阪十三 → 京都住宿',notes:[
-  {type:'info',text:'錦市場各店營業時間不同，許多店家約 09:00–10:00 開門；安排 10:00 開始逛 2 小時，個別店家可能較晚開或公休。'},
-  {type:'warning',text:'貴船神社停留 2 小時；鞍馬寺依目前推算約 14:54 抵達、15:54 離開，接近一般參拜時間 16:15 結束；冬季天黑較早，請留意實際開放、路況與上山時間。'},
-  {type:'info',text:'錦市場商店街以步行為主，可停四条烏丸；市場自營停車場 10:00 才開放。山區與冬季營業請以當日交通及各景點公告為準。'}],stops:[
-  boundary('ikko','09:35 出發','從住宿附近停車處取車；已預留在錦市場附近找停車位及步行的時間。'),
-  stop('nishiki','10:00','','市場各店約 09:00–10:00 陸續開門；安排 10:00–12:00 逛市場，個別店家時間依當日公告。'),
-  stop('kifune','約 12:46','','本宮及奧宮車場限停 2 小時，預定的 2 小時要包含步行回車位。'),
-  stop('kurama','約 14:54','','導航以鞍馬寺仁王門為入口。一般參拜至 16:15；上山時間、末班交通及當日開放請先確認。'),
-  stop('delta','約 16:19'),
-  stop('juso','約 18:31','','場館官網列多數攤位平日 14:00 或更晚開店；個別攤位晚上營業時間請先確認。'),
-  boundary('ikko','大阪行程後返回住宿','依用餐及路況安排回京都的時間。') ]},
- {date:'12/08',weekday:'二',index:5,title:'勝林寺、梅田與臨空城',area:'京都勝林寺 · 大阪梅田 · 臨空城',color:'#ad8356',summary:'退房 → 勝林寺 → 電車至梅田 → 京都取車 → OMO → 還車 → Outlet',notes:[
-  {type:'warning',text:'勝林寺安排 10:00 開始參觀。寺方官網 12/8 列出 10:30–14:00 寫經・寫佛與 12:30 坐禪；一般參拜是否在 10:00 開放尚未確認，請先向寺方確認；如已有預約，以預約為準。'},
-  {type:'warning',text:'租車先留在京都：梅田逛完須搭車回京都取車，再開往臨空城。依交通快照推算 18:20 才到 OMO、18:51 才到示範還車門市，晚於原手冊參考的 17:00 還車時間；請依訂單確認延期或重新安排。'},
-  {type:'warning',text:'Outlet 約 19:08 抵達，距一般商店 20:00 關門約 52 分鐘；原保留的 3 小時會排到 22:08，無法照表執行。還車驗車、加油及排隊另計，需調整安排。'},
-  {type:'info',text:'勝林寺沒有汽車停車場。早上退房時，行李可先詢問住宿是否允許寄放，或依停車安全及租車規定放進車內；之後回京都取車時一併取行李。還車前請確認加油、收據、鑰匙與 ETC 卡。'}],stops:[
-  boundary('ikko','建議 09:20 步行出發','出發前辦理退房；行李可確認是否寄放住宿，或依停車與租車規定放車上。車輛先留京都，步行約 24 分鐘至勝林寺。'),
-  {...stop('shorinji','10:00','','10:00–10:30 參觀 30 分鐘後直接搭電車前往梅田；10:00 一般參拜是否開放請先向寺方確認。照片為 2022 年花手水資料照，花況依季節變化。')},
-  stop('umeda','約 11:39','','抵達大阪梅田（阪急）後預留 5 分鐘，再步行前往 LINKS UMEDA。'),
-  stop('links','約 11:48','','安排逛街 1 小時；之後步行前往寶可夢中心大阪店。'),
-  stop('pokemonOsaka','約 12:59','','位於 LUCUA SOUTH 13 樓，安排停留 30 分鐘；店舖公告與現場排隊狀況請先確認。'),
-  stop('yodobashi','約 13:37','','安排逛街 1 小時。'),
-  stop('lucua','約 14:41','','安排逛街 1 小時；之後搭電車、公車返回京都取行李及車輛，再開往臨空城。'),
-  stop('omo','約 18:20','','中途停留 30 分鐘；飯店入住或寄放規定請先確認。後續示範還車時間已晚於原手冊參考的 17:00。'),
-  stop('outlet','約 19:08','','原本預留 3 小時至 22:08；官網一般商店 20:00 關門，實際不足 3 小時，請先調整行程並確認當日營業時間。'),
-  boundary('omo','購物後返回住宿','若僅依原本 3 小時停留數學推算約 22:19 返回；因 Outlet 20:00 關店，請依實際購物結束時間提早返回。')]},
- {date:'12/09',weekday:'三',index:6,title:'關西機場，帶著回憶返家',area:'臨空城 · 關西機場',color:'#6c82ae',summary:'OMO 關西機場 → 關西機場 → 高雄',notes:[
-  {type:'info',text:'原手冊提醒 IT285 11:30 起飛、08:30 前到第一航廈報到；前一晚的還車及 Outlet 時間仍須調整，請預留充分睡眠及隔日出發緩衝。'}],stops:[
-  boundary('omo','07:45 出發','此為獨立的回程參考；請預留候車、站內移動及報到時間。'),boundary('kix','08:00 抵達','原手冊建議 08:30 前到第一航廈；實際候車及報到時間請依航空公司規定調整。')]}
+  {index:1,date:'12/04',weekday:'五',start:'12:00',title:'抵達關西，開始大阪散策',area:'關西機場 · 堺 · 大阪',summary:'關西機場領 SIM → Toyota 關西空港店 → 大鳥大社 → 大阪市區 → 飛田新地 → BAKURO',notes:[
+    info('IT284 預計 10:45 抵達。以 12:00 入境後開始領卡估算，13:00 在 Aero Plaza 1 樓辦理取車。備妥駕照正本、日文譯本和護照。'),
+    info('大阪市區先把車停在 BAKURO 附近，晚上全程搭車及步行。若丸花訂位為 19:30，請在預約時間入席。')
+  ],stops:[visit('kix','第一航廈出關後到車站 2F 閘口外領 HanaCell。領卡及整理行李預留 55 分鐘。',{stay:55,pickup:true}),
+    visit('rentalKix','從關西空港站繼續往 Aero Plaza，搭電梯下 1 樓到 Toyota 櫃台。13:00 辦理取車，預留 30 分鐘驗車、調座椅及設定導航。',{stay:30,notBefore:'13:00'}),
+    visit('otori'),visit('bakuro','入住或寄放行李，在住宿附近停妥車輛。'),visit('glico'),visit('shinsaibashi'),
+    visit('maruhana','暫依原手冊 19:30 訂位時間安排。',{notBefore:'19:30'}),visit('next'),
+    visit('tobita','位置以飛田會館附近為參考。請尊重住戶與工作人員，現場避免拍攝。'),end('bakuro','步行回飯店，隔天從原停車處取車。')]},
+  {index:2,date:'12/05',weekday:'六',start:'07:10',title:'龍安寺、黃梅院與京都海岸',area:'京都洛西・洛北 · 天橋立 · 伊根',summary:'BAKURO → 龍安寺 → 大德寺黃梅院 → 宮津由良 → 天橋立 → 伊根 → 京都住宿',notes:[
+    info('07:10 從大阪退房出發，龍安寺冬季 08:30 開門，黃梅院 10:00 開門。黃梅院此次秋季特別公開至 12/6，成人 ¥1,000，只收現金。'),
+    warning('保留海岸各站順序及一小時停留，預估 16:54 才到 INE CAFE，已過最後點餐；舟屋食堂也已打烊。可在宮津先補給，晚餐另作安排。')
+  ],stops:[start('bakuro','先退房、取車。'),visit('ryoanji','鏡容池、石庭與寺門紅葉。',{notBefore:'08:30'}),
+    visit('obaiin','停好車後步行至黃梅院。10:00 開門，15:45 截止受理。',{notBefore:'10:00'}),...seaCoast],
+    backup:{start:'07:55',title:'賽馬備案・阪神競馬、天橋立與伊根',area:'阪神 · 天橋立 · 伊根',summary:'BAKURO → 阪神競馬場（看完 3R）→ 宮津由良 → 天橋立 → 伊根 → 京都住宿',notes:[
+      info('07:55 從住宿退房取車。約 08:39 抵達競馬場，進場先看展示圈，預計看完 3R 後 11:10 離開。'),
+      warning('按此備案約 17:19 到 INE CAFE、19:27 到舟屋食堂，兩處皆已關門。前往京都海岸前請確認冬季道路狀況。')
+    ],stops:[start('bakuro','退房並從住宿附近停車處取車。'),visit('hanshin','先到展示圈看馬，預計看第 1 至 3 場。',{role:'race',departAt:'11:10',raceInfo:true}),...seaCoast]}},
+  {index:3,date:'12/06',weekday:'日',start:'06:50',title:'京都散策・永觀堂夜楓',area:'京都・伏見・東山',summary:'伏見稻荷 → 北野天滿宮 → 回住宿停車 → 八坂神社 → 清水寺 16:00 會合 → 永觀堂夜楓',notes:[
+    info('京都組 06:50 出發，伏見稻荷和清水寺各留 2 小時。參拜八坂神社後，走二年坂、三年坂方向上清水寺。'),
+    info('16:00 請到清水寺仁王門等家偉。夜楓是最後一晚，兩組一起前往永觀堂。')
+  ],stops:[start('ikko','取車出發，提早參拜伏見稻荷。'),visit('inari','參拜本殿與千本鳥居。',{stay:120}),visit('kitano'),
+    visit('ikko','回住宿附近停好車，休息 1 小時後步行出發。'),visit('yasaka','先參拜八坂神社，再步行前往清水寺。'),
+    visit('kiyomizu','14:00–16:00 參拜，16:00 前走回仁王門。',{stay:120,notBefore:'14:00',departAt:'16:13',meetup}),...kiyoEvening],
+    alternate:{start:'08:00',title:'家偉・名古屋玩具展與永觀堂夜楓',area:'京都 · 名古屋 · 京都東山',summary:'京都 → JR 鶴舞 → 吹上 Hall 2F → 名古屋鰻魚飯外帶 → 清水寺 16:00 會合 → 永觀堂',notes:[
+      warning('12/6 名古屋處理未爆彈，09:30 起地下鐵櫻通線（太閤通－今池）、東山線（榮－池下）部分停駛，直到市府宣布解除。往返展場都走 JR 中央本線、鶴舞公園口與步行路線。'),
+      info('帶台灣零食及日圓現金給設計師。11:00–14:00 留在展場，回程只安排預約取餐。若想多留 9 分鐘會合緩衝，可事前取消取餐，直接從 JR 月台轉 14:49 のぞみ35號，15:23 抵京都。當天早班 07:00 左右開始發排隊整理券，依本行程抵達時到隊尾。')
+    ],stops:[start('ikko','帶台灣零食、日本現金與已準備的車票。'),visit('kyotoStation','08:45 搭のぞみ2號至名古屋，預計 09:19 到。',{role:'transfer',stay:20}),
+      visit('nagoyaStation','跟隨 JR 在來線／中央本線 CF 標示，到鶴舞站。',{role:'transfer',stay:12}),visit('tsurumai','09:38 到 JR 鶴舞站。從公園口出站，走一般道路到吹上 Hall。',{role:'transfer',stay:0}),
+      visit('hall','早到先於 1F 樓梯旁依序排隊，展場在 2F 第 1 Fashion 展示場。11:00–14:00 逛展。',{stay:180,notBefore:'11:00'}),
+      visit('tsurumai','14:29 搭中央本線區間快速，途經金山，14:37 到名古屋。在來線第 2 月台往名古屋。',{role:'transfer',stay:7}),
+      visit('nagoyaMeal','建議事前電話訂 14:43 取餐；只留 3 分鐘領餐。如果進店要排隊，優先搭車並通知京都組。',{stay:3}),
+      visit('nagoyaStation','到月台後搭 14:58 のぞみ407號，15:32 到京都。便當在車上享用。',{role:'transfer',stay:4}),
+      visit('kyotoStation','從月台到計程車乘車處，搭車往五條坂，再步行上坡到仁王門。要在 16:00 會合僅有約 1 分鐘餘裕；若晚點請立即聯絡。',{role:'transfer',stay:0}),
+      visit('kiyomizu','到仁王門與西瓜、柏祥會合。',{role:'meeting',departAt:'16:13',meetup}),...kiyoEvening]}},
+  {index:4,date:'12/07',weekday:'一',start:'09:35',title:'京都寶可夢、錦市場與任天堂',area:'四條烏丸 · 貴船 · 下鴨 · 大阪十三',summary:'京都寶可夢中心 10:00 → 錦市場 → Nintendo KYOTO 13:00 離開 → 貴船 → 下鴨神社 → 鴨川三角洲 → 大阪十三',notes:[
+    info('上午三站共用京都經濟中心地下停車場。先在 2 樓逛寶可夢，再徒步經錦市場到高島屋 T8 的 Nintendo KYOTO。13:00 離店步行取車。'),
+    warning('下鴨神社先逛河合社（16:30 關閉）與樓門內（17:00 關閉），餘下時間走糺之森，再走去鴨川三角洲。晚到時先看當日開門情況。')
+  ],stops:[start('ikko','開車到京都經濟中心，預留停車、上樓與開店前緩衝。'),
+    visit('pokemonKyoto','10:00 入店，逛 30 分鐘。',{stay:30,notBefore:'10:00'}),visit('nishiki','從市場西側往高島屋方向逛 2 小時，店家各自營業。',{stay:120}),
+    visit('nintendoKyoto','搭電梯到 T8 7 樓，預計 13:00 離店。若遇整理券或排隊，請以取車時間為準。',{stay:13}),
+    visit('kifune','停留 2 小時，包含往返停車處的步行。',{stay:120}),visit('shimogamo','先看河合社、樓門內，再走糺之森。車子留在西停車場。'),
+    visit('delta','沿河散步後回下鴨神社西停車場取車。'),visit('juso','晚間營業情況依個別攤位。'),end('ikko','開車回京都住宿。')]},
+  {index:5,date:'12/08',weekday:'二',start:'08:15',title:'梅田購物與臨空城還車',area:'京都 · 大阪梅田 · 泉佐野 · 臨空城',summary:'退房 → 大阪梅田 → LINKS → 寶可夢中心大阪 → 友都八喜 → LUCUA → 京都取車 → OMO → Toyota 泉佐野店 → Outlet',notes:[
+    info('08:15 出發前先辦好退房。經住宿同意可寄放行李，或預先收在車內遮蔽處；逛完梅田回京都一併取車、取行李。'),
+    warning('按三間商場各逛一小時估算，約 17:17 到泉佐野店，較原訂單參考的 17:00 晚 17 分鐘。若訂單仍是 17:00，請把梅田購物提早約半小時結束，或先向泉佐野店確認延時。')
+  ],stops:[start('ikko','辦好退房後出發，租車留京都。'),visit('umeda','抵達阪急大阪梅田站後，預留 5 分鐘辨認出口。',{stay:5}),
+    visit('links','多數商店 10:00 開門，抵達較早可先在周邊吃早餐。',{notBefore:'10:00'}),visit('pokemonOsaka','LUCUA SOUTH 13 樓，停留 30 分鐘。',{stay:30}),
+    visit('yodobashi'),visit('lucua','購物結束後走到 JR 大阪站回京都。'),visit('ikko','回原停車處領行李、取車。',{stay:10,role:'pickup'}),
+    visit('omo','中途入住或寄放行李 30 分鐘。',{stay:30}),visit('rentalIzumisano','請直接到店交車，備好加油收據、車鑰匙及 ETC 卡，預留 20 分鐘驗車。',{stay:20}),
+    visit('outlet','一般商店 20:00 關門，購物時間取 3 小時與實際剩餘營業時間的較短者。',{stay:180,closesAt:'20:00'}),end('omo','從 Outlet 步行回飯店。')]},
+  {index:6,date:'12/09',weekday:'三',start:'07:45',title:'關西機場退稅，帶著回憶返家',area:'臨空城 · 關西機場 T1',summary:'OMO → 關西機場第一航廈 → 4F 海關退稅審核、報到托運 → 安檢及出境 → 3F 現金退稅 → 登機',notes:[
+    info('IT285 預計 11:30 起飛。台灣虎航使用第一航廈，當天請看航班看板。想把免稅品放進托運行李，先保留物品在手邊，做完海關審核再交運。')
+  ],stops:[start('omo','預留等車與站內移動時間。'),visit('kix','進第一航廈後上 4 樓。',{role:'transfer',stay:0}),
+    visit('kixRefund','備好護照、免稅商品與購買資料，在報到櫃台 B 或 F 附近的免稅手續機辦理。綠色結果可繼續；紅色結果先帶商品給海關檢查。',{stay:25}),
+    visit('kixCash','選現金且店家支援 CASH JAPAN 的旅客，帶購物時使用的護照至 3 樓出境後櫃台或機台；若商店另發 QR Code 也請備妥。退信用卡或原支付方式依購物店家操作；領完錢依登機證前往登機口。',{stay:15,taxGuide:true})]}
 ];

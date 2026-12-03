@@ -1,15 +1,17 @@
-// 2026/11/30 Google 地圖單程查詢。起點對應行程座標，終點使用店家公布的圖釘。
+// Google 地圖單程查詢（11/30、12/3）。起點對應行程站點，未含停車及額外遊覽時間。
 // coord 供手冊地圖標記使用；標 approx 的座標取自 OpenStreetMap 地標，導航仍以 query 為準。
 // hoursLabel 是畫面上以紅色粗體顯示的營業時間；hours 則是篩選用的日本當地分鐘。
 (() => {
   'use strict';
-  const destinations = [{
+  const catalog = [{
     id: 'pokemonKyoto',
     name: '寶可夢中心京都店',
     query: '35.0034167,135.7583839',
     coord: [35.0034167, 135.7583839],
     website: 'https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto/',
     photo: 'assets/places/pokemon-kyoto.webp',
+    photoSource: 'https://shop.pokemon.co.jp/ja/shop/pokemoncenter-kyoto/',
+    photoCredit: '寶可夢中心官方網站',
     alt: '寶可夢中心京都店，鳳王與皮卡丘展示',
     hours: [10 * 60, 20 * 60],
     hoursLabel: '10:00–20:00',
@@ -67,6 +69,28 @@
       shorinji:{mode:'transit', minutes:25}
     }
   }, {
+    id: 'eikando',
+    name: '永觀堂（禪林寺）',
+    query: '永観堂 禅林寺 京都市左京区永観堂町48',
+    coord: [35.0148543, 135.7941588],
+    website: 'https://www.eikando.or.jp/haikan.html',
+    photo: 'assets/places/eikando.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:Eikando,_Kyoto_-_Eikando7353.jpg',
+    photoCredit: 'lumoplank，CC0；紅葉資料照',
+    alt: '永觀堂寺院建築與紅葉',
+    hours: [9 * 60, 16 * 60],
+    windowsByDate: {'12/06': [[9 * 60, 16 * 60], [17 * 60 + 30, 20 * 60 + 30]]},
+    hoursLabel: '日間 09:00–17:00（16:00 截止）；12/6 夜間 17:30–21:00（20:30 截止）',
+    details: '2026 秋季寺寶展與夜間點燈都到 12/6。日間成人 ¥1,500；夜間中學生以上 ¥1,000。日夜分場，分別購票。12/7 起日間一般參拜成人 ¥1,000。',
+    note: '12/6 清水寺會合後一起賞夜楓，從總門進場，請預留排隊時間。',
+    parking: 'eikando',
+    routes: {
+      yasaka: {mode:'transit', minutes:22},
+      nishiki: {mode:'transit', minutes:26},
+      kiyomizu: {mode:'transit', minutes:42},
+      shorinji: {mode:'transit', minutes:37}
+    }
+  }, {
     id: 'shinnyodo',
     name: '真如堂（真正極樂寺）',
     query: '真如堂 京都市左京区浄土寺真如町82',
@@ -78,13 +102,15 @@
     alt: '真如堂參道的紅葉資料照',
     hours: [9 * 60, 15 * 60 + 45],
     hoursLabel: '09:00–16:00（15:45 截止受理）',
-    details: '12/6–7 為寺方預定紅葉期，成人入山 ¥500；參觀本堂與庭園另 ¥500。',
-    note: '紅葉期間寺方不開放境內停車，請搭公共交通。從錦市場來回需回原停車場取車；安排 1 小時賞楓時，須重新調整當日其他景點。12/8 前往會延後梅田和還車。',
+    details: '秋季收費期間，成人入山 ¥500，參觀本堂與庭園另 ¥500。',
+    note: '紅葉期間寺方不開放境內停車。可搭公共交通，或從下鴨神社步行。若要賞楓 1 小時，請把往返時間一起算入。',
     parking: 'shinnyodo',
     routes: {
       nishiki:{mode:'transit', minutes:29},
       kiyomizu:{mode:'transit', minutes:38},
-      shorinji:{mode:'transit', minutes:47}
+      shorinji:{mode:'transit', minutes:47},
+      eikando:{mode:'walking', minutes:17},
+      shimogamo:{mode:'walking', minutes:50}
     }
   }, {
     id: 'obaiin',
@@ -97,11 +123,11 @@
     photoSource: 'https://commons.wikimedia.org/wiki/File:Obaiin_Daitokuji_(Kita-Ku_Kyoto)_SubTemple_hdsr_S5_14.jpg',
     photoCredit: 'Hyppolyte de Saint-Rambert，CC BY 4.0；庭院資料照',
     alt: '黃梅院庭院入口的資料照片，拍攝季節與楓況可能不同',
-    availableDates: ['12/06'],
+    availableDates: ['12/04','12/05','12/06'],
     hours: [10 * 60, 15 * 60 + 45],
     hoursLabel: '只到 12/6（日）：10:00 開始，15:45 截止受理',
     details: '秋季特別公開至 12/6（日）止。成人 ¥1,000，只收現金。',
-    note: '適合西瓜、柏祥在北野天滿宮後前往。停留 1 小時與停車步行會壓縮後段清水寺參拜及 16:20 會合，須先調整；家偉白天在名古屋。',
+    note: '12/5 龍安寺後前往大德寺境內參拜，請預留從停車場步行到黃梅院的時間。',
     parking: 'obaiin',
     routes: {kitano:{mode:'driving', minutes:7}}
   }, {
@@ -117,26 +143,93 @@
     hours: [8 * 60 + 30, 16 * 60 + 30],
     hoursLabel: '12 月 08:30–16:30',
     details: '成人 ¥600。鏡容池周邊可賞楓，也可參觀石庭。',
-    note: '12/6 北野天滿宮後自駕約 6 分；停留 1 小時需調整清水寺會合前的時間。12/7 前往會壓縮貴船與鞍馬；12/8 從勝林寺搭車前往會延後梅田及還車。',
+    note: '12/5 早上從大阪自駕前往，當日 08:30 開門。參觀石庭者停車免費 1 小時。',
     parking: 'ryoanji',
     routes: {
       kitano: {mode:'driving', minutes:6},
       nishiki:{mode:'driving', minutes:27},
       shorinji:{mode:'transit', minutes:56}
     }
+  }, {
+    id: 'katsuoji',
+    name: '勝尾寺',
+    query: '勝尾寺 大阪府箕面市粟生間谷2914-1',
+    coord: [34.865138, 135.491614],
+    website: 'https://osaka-info.jp/spot/katsuoji/',
+    photo: 'assets/places/katsuoji.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:Katsuo-ji_daruma.jpg',
+    photoCredit: 'Chris Gladis，CC BY 2.0',
+    alt: '大阪箕面勝尾寺的紅色勝運達摩奉納架',
+    hours: [8 * 60, 16 * 60 + 30],
+    windowsByDate: {'12/05': [[8 * 60, 17 * 60 + 30]]},
+    hoursLabel: '08:00–17:00（16:30 最後入山），12/5 週六延至 18:00（17:30 最後入山）',
+    details: '成人入山 ¥500，可參觀勝運達摩奉納架和弁天池。2026 年寺內夜楓已於 11/29 結束，本趟只安排白天前往。',
+    note: '12/5、12/6 自駕必須先預約寺院車位，09:00–18:00 箕面山區部分道路單向通行。箕面萱野站至勝尾寺的阪急直達巴士約 20–25 分鐘，成人單程 ¥800，上車請用交通 IC 卡或專用乘車券。',
+    parking: 'katsuoji',
+    routes: {
+      bakuro:{mode:'driving', minutes:53},
+      hanshin:{mode:'driving', minutes:50},
+      juso:{mode:'driving', minutes:39}
+    }
+  }, {
+    id: 'shorinji',
+    name: '勝林寺（東福寺塔頭）',
+    query: '勝林寺 京都市東山区本町15丁目795',
+    coord: [34.9800511,135.7737036],
+    website: 'https://shourin-ji.org/schedule1/',
+    photo: 'assets/places/shorinji.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:%E6%AF%98%E6%B2%99%E9%96%80%E5%A0%82_%E5%8B%9D%E6%9E%97%E5%AF%BA.jpeg',
+    photoCredit: 'Skate-song，CC0',
+    alt: '京都勝林寺的花手水，2022 年資料照片',
+    hours: [10 * 60, 16 * 60],
+    windowsByDate: Object.fromEntries(['12/07','12/08','12/09'].map(date => [date, [[10 * 60 + 30, 14 * 60]]])),
+    hoursLabel: '至 12/6 秋季特別參拜 10:00–16:00 受理。12/7–9 寫經 10:30–14:00、坐禪 12:30',
+    details: '賞楓與花手水預留 30 分鐘。秋季特別參拜成人 ¥800，從東門入場。12/7 起特別公開已結束，寺方僅公布體驗時段，散客當日可入庭的時間請先向寺方確認。',
+    note: '一耕の宿步行約 24 分鐘，JR／京阪東福寺站步行約 8 分鐘。特別參拜期間寺內不供停車，其餘期間車位有限。',
+    parking: 'shorinji',
+    routes: {
+      ikko:{mode:'walking', minutes:24},
+      inari:{mode:'walking', minutes:31}
+    }
+  }, {
+    id: 'kurama',
+    name: '鞍馬寺',
+    query: '鞍馬寺 仁王門 京都市左京区鞍馬本町',
+    coord: [35.1143059,135.7729585],
+    website: 'https://www.kuramadera.or.jp/',
+    photo: 'assets/places/kurama.jpg',
+    photoSource: 'https://commons.wikimedia.org/wiki/File:Kurama-dera_sanmon.jpg',
+    photoCredit: 'KENPEI，CC BY-SA 3.0',
+    alt: '京都鞍馬寺仁王門',
+    hours: [9 * 60, 16 * 60 + 15],
+    hoursLabel: '本殿 09:00–16:15。纜車上行首班 08:40、下行末班 16:25',
+    details: '愛山費 ¥500，纜車成人單程奉納金 ¥200。導航至山下仁王門，至本殿徒步上坡約 30 分鐘，回程亦須另計。',
+    note: '貴船本宮到仁王門開車約 9 分鐘。請在關門前留足登山及回程時間，安排整段至少 90 分鐘，且須挪動當天後續行程。',
+    parking: 'kurama',
+    routes: {
+      kifune:{mode:'driving', minutes:9},
+      shimogamo:{mode:'driving', minutes:23},
+      kitano:{mode:'driving', minutes:29},
+      ikko:{mode:'driving', minutes:40}
+    }
   }];
+  const mainIds = new Set(['ryoanji','obaiin','eikando','pokemonKyoto','nintendoKyoto']);
+  const destinations = catalog.filter(place => !mainIds.has(place.id));
+  window.TRIP_PROMOTED = Object.fromEntries(catalog.filter(place => mainIds.has(place.id)).map(place => [place.id, place]));
+  window.TRIP_OPTIONALS = destinations;
 
   function nearby(stops, timings, candidates = destinations, date = null) {
     const matches = [];
     for (const destination of candidates) {
       if (destination.availableDates && !destination.availableDates.includes(date)) continue;
-      const [opens, closes] = destination.hours || [0, 24 * 60];
+      const windows = destination.windowsByDate?.[date] || [destination.hours || [0, 24 * 60]];
       const options = [];
       stops.forEach(({place}, index) => {
         const route = destination.routes[place];
         if (!route || !Number.isFinite(route.minutes) || route.minutes < 0 || route.minutes > 60) return;
         const timing = timings[index];
-        if (timing.arrival + route.minutes >= closes || timing.departure + route.minutes < opens) return;
+        if (!windows.some(([opens, closes]) =>
+          timing.arrival + route.minutes < closes && timing.departure + route.minutes >= opens)) return;
         options.push({from:place, route, transfer:timing.role === 'transfer'});
       });
       // 優先從實際遊覽點出發；若只在此地轉車，也可列為備選起點。
@@ -153,15 +246,18 @@
     const items = candidates.map(destination => {
       const options = [];
       for (const day of days) {
-        for (const group of day.alternate ? ['friends', 'jiawei'] : ['friends']) {
-          const stops = group === 'jiawei' ? day.alternate.stops : day.stops;
+        const variants = [['friends', day]];
+        if (day.alternate) variants.push(['jiawei', day.alternate]);
+        if (day.backup) variants.push(['backup', day.backup]);
+        for (const [group, route] of variants) {
+          const stops = route.stops;
           const match = nearby(stops, schedule.calculate(day, group), [destination], day.date)[0];
           if (!match) continue;
           options.push({day:day.index, date:day.date, weekday:day.weekday, group, from:match.from, route:match.route,
             transfer:match.transfer, order:stops.findIndex(stop => stop.place === match.from)});
         }
       }
-      const suggested = [...options].sort((a,b) => Number(a.transfer) - Number(b.transfer) || a.route.minutes - b.route.minutes
+      const suggested = options.filter(option => option.group !== 'backup').sort((a,b) => Number(a.transfer) - Number(b.transfer) || a.route.minutes - b.route.minutes
         || a.day - b.day || Number(a.group === 'jiawei') - Number(b.group === 'jiawei'))[0] || null;
       return {destination, options, suggested};
     });

@@ -224,3 +224,10 @@ button.flex-code{cursor:pointer}
 .koyo-source{margin:0;padding:0 0 10px;color:#637977;font-size:.78rem;line-height:1.7}
 @media(max-width:1000px){.koyo-row{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)}.koyo-history{grid-column:1/-1}}
 @media(max-width:600px){.koyo{padding-top:44px}.koyo-card{padding:14px 15px 6px}.koyo-row{grid-template-columns:1fr;gap:9px}.koyo-history{grid-column:auto;align-items:stretch}.koyo-strip{width:100%;max-width:340px}.koyo-strip li{flex:1 1 0;width:auto;min-width:0}}
+
+.guide-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;align-items:start}
+.travel-guide-image{margin:12px 0;min-width:0}.travel-guide-image img{display:block;max-width:100%;width:auto;max-height:460px;object-fit:contain;border-radius:6px}
+.travel-guide-image figcaption{margin-top:6px;font-size:.85rem;line-height:1.45}.hours.meetup{color:#a61d21;font-weight:800}
+
+.floor-map .stop-photo-frame img{object-fit:contain;background:white}.floor-map{cursor:zoom-in}
+#nagoya-entry{scroll-margin-top:calc(var(--day-nav-h,84px) + 12px)}
