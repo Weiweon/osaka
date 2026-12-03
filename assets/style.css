@@ -233,3 +233,10 @@ button.flex-code{cursor:pointer}
 #nagoya-entry{scroll-margin-top:calc(var(--day-nav-h,84px) + 12px)}
 
 .hours-sources{margin:.2rem 0 .5rem;line-height:1.5}.hours-sources .text-link{display:inline-block}.koyo-lv0{background:#ecf0ef;color:#455553}
+
+/* 隨時可開啟的旅行緊急卡 */
+.trip-sos-button{position:fixed;z-index:1001;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));border:0;border-radius:999px;background:#9b352d;color:#fff;box-shadow:0 4px 18px #0004;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
+.trip-emergency-dialog{border:0;border-radius:18px;max-width:560px;width:calc(100% - 28px);max-height:calc(100dvh - 36px);overflow:auto;padding:22px;color:var(--ink);background:#fff;box-shadow:0 12px 50px #0005;line-height:1.6}
+.trip-emergency-dialog::backdrop{background:#102929bb}
+.trip-sos-header{display:flex;justify-content:space-between;gap:15px;align-items:start}.trip-sos-header h2{font-size:1.4rem;margin:0 0 14px}.trip-sos-close{font:inherit;font-size:1.8rem;line-height:1;background:none;border:0;padding:0 8px;cursor:pointer;color:var(--ink)}
+.trip-sos-phones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.trip-sos-phones a{border-radius:12px;padding:10px 15px;background:#fbece8;color:#87342a;text-decoration:none;display:flex;flex-direction:column}.trip-sos-phones strong{font-size:2rem;line-height:1.1}.trip-sos-phones small{font-weight:700}.trip-sos-steps{padding-left:1.4em;margin:16px 0}.trip-sos-steps li{padding:2px 0}.trip-sos-japanese{background:#f3f7f4;border-radius:12px;padding:12px 14px;font-weight:700}.trip-sos-japanese small{display:block;font-weight:400}.trip-sos-note{font-weight:700;display:block}.trip-sos-note input{display:block;width:100%;margin-top:6px;padding:10px;font:inherit;border:1px solid #9fb7ad;border-radius:8px}.trip-sos-help{border-left:4px solid #d9973f;background:#fff7e9;padding:11px 14px}.trip-sos-small{font-size:.88rem;color:#536a66}.trip-emergency-dialog a{overflow-wrap:anywhere}.trip-emergency-dialog a:not(.trip-sos-phones a){color:#1d6260}

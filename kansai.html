@@ -8,7 +8,7 @@
   <title>京阪・名古屋旅行手冊 | 2026.12.04—12.09</title>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/style.css?v=20261203pm1">
+  <link rel="stylesheet" href="assets/style.css?v=20261203sos1">
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="assets/vendor/maplibre/maplibre-gl.js" defer></script>
   <script src="assets/vendor/maplibre/leaflet-maplibre-gl.js" defer></script>
@@ -25,6 +25,7 @@
   <script src="assets/routes.js?v=20261125" defer></script>
   <script src="assets/routes-extra.js?v=20261203g" defer></script>
   <script src="assets/app.js?v=20261203pm1" defer></script>
+  <script src="assets/emergency.js?v=20261203sos1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到行程內容</a>
@@ -87,5 +88,16 @@
     </section>
     <footer><div><strong>京阪・名古屋旅行手冊</strong><span>2026.12.04 — 12.09</span></div><div>行程來源：<a href="https://www.chictrip.com.tw/?travelScheduleList=open" target="_blank" rel="noopener">去趣</a>、<a href="osaka.html" target="_blank" rel="noopener">原版手冊</a>；去趣與攤商 IG 對照於 11/23；行程、展場動線及退稅資料更新於 2026/12/03。</div></footer>
   </main>
+  <button class="trip-sos-button" type="button" data-trip-emergency aria-haspopup="dialog" aria-controls="trip-emergency-dialog">＋ 緊急處理卡</button>
+  <dialog class="trip-emergency-dialog" id="trip-emergency-dialog" aria-labelledby="trip-emergency-title">
+    <div class="trip-sos-header"><div><span class="kicker">隨身緊急卡</span><h2 id="trip-emergency-title">先保護人，再處理車。</h2></div><button class="trip-sos-close" type="button" aria-label="關閉緊急卡">×</button></div>
+    <div class="trip-sos-phones"><a href="tel:119"><small>救護／消防</small><strong>119</strong></a><a href="tel:110"><small>警察／事故</small><strong>110</strong></a></div>
+    <ol class="trip-sos-steps"><li>安全停車，避免二次事故。</li><li>有人受傷先打 119；車禍即使輕微也要打 110 報警。</li><li>聯絡租約上的事故／救援專線，依租車公司指示處理。</li><li>安全時記錄現場，不自行和解或修車。</li></ol>
+    <div class="trip-sos-japanese" lang="ja">交通事故です。場所は＿＿です。<br>けが人がいます／いません。<small lang="zh-Hant">發生交通事故，位置在＿＿；有人／沒有人受傷。</small><br>電話を貸してください。警察に連絡してください。<small lang="zh-Hant">請借我電話，請幫我報警。</small></div>
+    <p><b>關西空港取車門市・08:00–20:00</b><br><a href="tel:+81724568790">072-456-8790</a>（海外格式 +81 72-456-8790）<br><small>一般門市電話，並非 24 小時事故專線；話費依撥出線路計算。HanaCell 語音版 Japan SIM／eSIM 直撥日本市話為 US$0.85／分鐘，按分鐘計費；其他方案以合約為準。<a href="https://www.r-shinosaka.jp/shop/kansaikukou/" target="_blank" rel="noopener noreferrer">門市官網</a></small></p>
+    <label class="trip-sos-note">把租約上的救援電話記在這裡<input id="trip-rescue-note" type="text" maxlength="100" placeholder="取車時向店員確認" autocomplete="off"></label>
+    <p class="trip-sos-help"><b>只有上網 eSIM？</b>純數據方案不能假設能打一般電話或 110／119。請使用已開通語音漫遊的原門號、借有語音功能的電話，或借同行者可通話的 HanaCell；也可請店家、路人協助報警，高速公路可使用緊急電話。保留台灣原號語音漫遊時，記得把行動數據選為旅遊 eSIM，語音漫遊可能計費。日本公用電話撥 110／119 免費：拿起話筒，有紅色緊急按鈕先按，沒有則直接撥。通話功能依 SIM 方案而定。</p>
+    <p class="trip-sos-small">救援電話僅存在目前瀏覽器；請先截圖或寫在紙上，避免沒有網路時無法開啟網頁。<a href="https://rent.toyota.co.jp/global_zh-tw/cp/25_ser_IB/" target="_blank" rel="noopener noreferrer">Toyota 中文支援資訊</a> · <a href="https://www.hanacell.com/japan/" target="_blank" rel="noopener noreferrer">HanaCell 方案與費率</a> · <a href="https://www.ntt-east.co.jp/ptd/contents/mag_public_kind.html" target="_blank" rel="noopener noreferrer">公用電話使用方式</a></p>
+  </dialog>
 </body>
 </html>
