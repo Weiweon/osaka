@@ -37,6 +37,15 @@ test('每日住宿首尾銜接；12/4 空港門市取車，12/8 在泉佐野交�
   assert.deepEqual(ids(5).slice(-4),['omo','rentalIzumisano','outlet','omo']);
   assert.equal(time(5,at(5,'rentalIzumisano'),'arrival'),'17:17');
 });
+test('12/4 丸花已預約 19:30，前後路程與回住宿時間銜接',()=>{
+  const dinner=at(1,'maruhana');
+  assert.equal(time(1,dinner,'arrival'),'19:30');
+  assert.equal(time(1,dinner,'begin'),'19:30');
+  assert.equal(time(1,dinner,'departure'),'20:30');
+  assert.match(get(1).stops.find(s=>s.place==='maruhana').note,/已預約.*19:30/);
+  assert.equal(time(1,at(1,'tobita'),'arrival'),'22:04');
+  assert.equal(time(1,entries(1).at(-1),'arrival'),'23:15');
+});
 test('第二天主線參拜兩寺；只有備案有阪神，兩條路線之後的海岸站點相同',()=>{
   assert.deepEqual(ids(2).slice(1,3),['ryoanji','obaiin']);
   assert.equal(time(2,at(2,'ryoanji'),'begin'),'08:30');

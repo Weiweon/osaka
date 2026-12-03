@@ -216,7 +216,7 @@
     if(item.role==='meeting') return `預計 ${time(item.departure)} 一起出發去永觀堂`;
     const duration=item.stay%60===0?`${item.stay/60} 小時`:`${item.stay} 分鐘`;
     const waiting=item.wait?` · 抵達後等候至 ${time(item.begin)}`:'';
-    const meeting=item.departure>item.plannedEnd?` · 為會合預留至 ${time(item.departure)}`:'';
+    const meeting=item.departure>item.plannedEnd?` · 預留時間至 ${time(item.departure)}`:'';
     return `停留 ${duration} · ${time(item.begin)}–${time(item.plannedEnd)}${waiting}${meeting}`;
   }
   const googleMode = mode => mode==='walk'?'walking':['car','taxi'].includes(mode)?'driving':'transit';

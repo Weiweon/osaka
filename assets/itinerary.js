@@ -78,11 +78,11 @@ const kiyoEvening = [
 window.TRIP_DAYS = [
   {index:1,date:'12/04',weekday:'五',start:'12:00',title:'抵達關西，開始大阪散策',area:'關西機場 · 堺 · 大阪',summary:'關西機場領 SIM → Toyota 關西空港店 → 大鳥大社 → 大阪市區 → 飛田新地 → BAKURO',notes:[
     info('IT284 預計 10:45 抵達。以 12:00 入境後開始領卡估算，13:00 在 Aero Plaza 1 樓辦理取車。備妥駕照正本、日文譯本和護照。'),
-    info('大阪市區先把車停在 BAKURO 附近，晚上全程搭車及步行。若丸花訂位為 19:30，請在預約時間入席。')
+    info('大阪市區先把車停在 BAKURO 附近，晚上全程搭車及步行。丸花已預約 19:30，請準時入席。')
   ],stops:[visit('kix','第一航廈出關後到車站 2F 閘口外領 HanaCell。領卡及整理行李預留 55 分鐘。',{stay:55,pickup:true}),
     visit('rentalKix','從關西空港站繼續往 Aero Plaza，搭電梯下 1 樓到 Toyota 櫃台。13:00 辦理取車，預留 30 分鐘驗車、調座椅及設定導航。',{stay:30,notBefore:'13:00'}),
-    visit('otori'),visit('bakuro','入住或寄放行李，在住宿附近停妥車輛。'),visit('glico'),visit('shinsaibashi'),
-    visit('maruhana','暫依原手冊 19:30 訂位時間安排。',{notBefore:'19:30'}),visit('next'),
+    visit('otori'),visit('bakuro','入住或寄放行李，在住宿附近停妥車輛。'),visit('glico'),visit('shinsaibashi','逛街 1 小時後，可在附近自由活動；19:28 步行前往丸花。',{departAt:'19:28'}),
+    visit('maruhana','已預約 12/4（五）19:30，請準時入席。',{notBefore:'19:30'}),visit('next'),
     visit('tobita','位置以飛田會館附近為參考。請尊重住戶與工作人員，現場避免拍攝。'),end('bakuro','步行回飯店，隔天從原停車處取車。')]},
   {index:2,date:'12/05',weekday:'六',start:'07:10',title:'龍安寺、黃梅院與京都海岸',area:'京都洛西・洛北 · 天橋立 · 伊根',summary:'BAKURO → 龍安寺 → 大德寺黃梅院 → 宮津由良 → 天橋立 → 伊根 → 京都住宿',notes:[
     info('07:10 從大阪退房出發，龍安寺冬季 08:30 開門，黃梅院 10:00 開門。黃梅院此次秋季特別公開至 12/6，成人 ¥1,000，只收現金。'),
