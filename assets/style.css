@@ -231,3 +231,5 @@ button.flex-code{cursor:pointer}
 
 .floor-map .stop-photo-frame img{object-fit:contain;background:white}.floor-map{cursor:zoom-in}
 #nagoya-entry{scroll-margin-top:calc(var(--day-nav-h,84px) + 12px)}
+
+.hours-sources{margin:.2rem 0 .5rem;line-height:1.5}.hours-sources .text-link{display:inline-block}.koyo-lv0{background:#ecf0ef;color:#455553}

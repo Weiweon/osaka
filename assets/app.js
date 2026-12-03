@@ -63,9 +63,15 @@
   };
   const flexRouteLabel = o => o.route.label || `從${places[o.from].name}${flexModes[o.route.mode]}約 ${o.route.minutes} 分鐘`;
   const hoursLine = (text, label) => text ? `<p class="hours"><span class="hours-label">${escape(label || '營業時間')}</span> ${escape(text)}</p>` : '';
+  const placeHours = (place, flex=false) => {
+    const line=hoursLine(flex ? place.hoursLabel : place.hours, flex ? undefined : place.hoursLabel);
+    const sources=[place.hoursSource && link(place.hoursSource, '官方營業時間', 'text-link'),
+      place.entryGuide && link(place.entryGuide.url,place.entryGuide.label,'text-link')].filter(Boolean).join(' · ');
+    return line+(sources ? `<p class="hours-sources">${sources}</p>` : '');
+  };
   const pinIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5a7 7 0 1 0-14 0C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>';
   const locateButton = (key, name) => `<button class="locate-btn" type="button" data-focus="${escape(key)}" aria-label="在地圖上標示 ${escape(name)}">${pinIcon}在地圖上標示</button>`;
-  // 紅葉現況：id 是行程地點代號或彈性景點 id。主要看 JR 東海的現場回報，該站沒收錄時改用京都市官方紀錄；
+  // 紅葉現況：行程與彈性景點共用同一筆已核對的報告，未有新報告則回看 JR 東海或京都市的紀錄；
   // 顏色之外一律附文字，最新狀況以連結為準。
   const koyoNow = id => {
     const spot = koyo.spots[id];
@@ -80,7 +86,15 @@
     return {level:official, label:koyo.levels[official].label, ja:koyo.levels[official].ja, when:`${koyo.official.updated}京都市官方`, url:spot.navi.url, linkText:'官方最新狀況', official, differs:false};
   };
   const koyoChip = (id, prefix = '紅葉現況：') => { const now = koyoNow(id); return now ? `<span class="koyo-chip koyo-lv${now.level}">${escape(prefix + now.label)}</span>` : ''; };
-  const koyoLine = id => { const now = koyoNow(id); return now ? `<p class="koyo-line">${koyoChip(id)}<span class="koyo-when">${escape(now.when)}</span>${link(now.url, now.linkText, 'text-link')}<a class="text-link" href="#koyo">看這幾週的變化 ↓</a></p>` : ''; };
+  const koyoLinks = (id,now,includeArchive=false) => {
+    const {navi,souda}=koyo.spots[id];
+    const refs=[[now.url,now.linkText],[now.statusUrl,now.statusLabel || '查看楓況回報'],
+      [now.photoUrl,now.photoLabel || '看現場照片'],[navi?.url,'京都市紀錄'],
+      [includeArchive && souda && `${koyo.main.url}?id=${souda.id}`,souda && `${souda.shot} JR 東海實拍`]];
+    const seen=new Set();
+    return refs.filter(([url])=>url && !seen.has(url) && seen.add(url)).map(([url,name])=>link(url,name,'text-link')).join(' · ');
+  };
+  const koyoLine = id => { const now = koyoNow(id); return now ? `<p class="koyo-line">${koyoChip(id)}<span class="koyo-when">${escape(now.when)}</span>${koyoLinks(id,now)}<a class="text-link" href="#koyo">看這幾週的變化 ↓</a></p>` : ''; };
 
   function renderNav() {
     const home=document.querySelector('[data-guide-home]');
@@ -118,7 +132,7 @@
     itinerary.innerHTML = `<div class="day-banner"><div><div class="kicker">SIX DAYS TO REMEMBER</div><h2>六天行程總覽</h2><p>所有景點、住宿與每段交通都在下方；編號如 1-1 代表第 1 天的第 1 站。</p></div><span class="date-pill">6 DAYS</span></div><div class="note info">12/6 的 <strong>3京</strong> 是西瓜・柏祥，<strong>3名</strong> 是家偉。各站以新推算的抵達時間與停留時間顯示。</div><section class="overview-index" aria-label="全部行程停靠點"><h3>每天的所有停靠點</h3><p>點任何一站，地圖會移到那裡，標記變成黃色並閃爍。要看細節可點標記視窗裡的「看這一站細節」，或直接往下捲。</p>${index}${flexIndex}</section><p class="timeline-mode-note overview-timing-note">一般行程點停留 1 小時；伏見稻荷、京都組清水寺、錦市場及貴船神社各 2 小時，名古屋展場 3 小時，Outlet 逛到商店關門前。12/5 賽馬備案保留至第 3 場；12/8 京都退房後直達梅田。各站另列會合、轉乘與取車時間。交通依 ${escape(window.TRIP_TRANSPORT_CHECKED || '2026/11/25')} 的 Google 地圖快照及標示的吊椅時間估算，非即時或當日預測；除已標示的緩衝外，停車、候車、排隊和休息另計。</p><div class="overview-list overview-full">${cards}</div>`;
   }
   function renderNotes(notes) {
-    return notes.map(n => `<div class="note ${escape(n.type)}">${escape(n.text)}</div>`).join('');
+    return notes.map(n => `<div class="note ${escape(n.type)}">${escape(n.text)}${n.guide ? ' ' + link(n.guide.url,n.guide.label,'text-link') : ''}</div>`).join('');
   }
   function renderSimPickup() {
     const source='https://www.hanacell.com/japan/airports.php';
@@ -245,7 +259,7 @@
       }
 
       const legMarkup=tripLeg?`<div class="transport-leg"><div class="transport-leg-head"><span class="transport-mode">${transportIcon(tripLeg.mode)}<strong>${escape(tripLeg.label)}</strong></span><span class="transport-time">${escape(tripLeg.duration)}</span></div>${tripLeg.note?`<p>${escape(tripLeg.note)}</p>`:''}${route}</div>`:'';
-      return `<li class="timeline-item" id="stop-${escape(code)}">${number}<div class="stop-body"><div class="stop-info-grid"><div class="stop-details"><div class="stop-top"><span class="stop-time">${escape(schedule.format(day,timing.arrival))}</span><span class="time-label">${escape(timeLabel)}</span><span class="stop-name">${escape(p.name)}</span></div><p class="stop-meta">${escape(stopTiming(day,timing))}</p>${s.meetup ? `<p class="hours meetup">${escape(s.meetup)}</p>` : ''}${hoursLine(p.hours,p.hoursLabel)}${koyoLine(s.place)}${s.note ? `<p class="stop-note">${escape(s.note)}</p>` : ''}<div class="stop-actions">${p.coord?locateButton(code,p.name):''}<a class="stop-link" href="${escape(mapSearch(p))}" target="_blank" rel="noopener noreferrer">景點位置 ↗</a>${p.website ? `<a class="stop-link" href="${escape(p.website)}" target="_blank" rel="noopener noreferrer">營業資訊 ↗</a>` : ''}</div></div>${renderPhoto(s.place)}</div>${stopParking(day,group,s.place)}${s.pickup ? renderSimPickup() : ''}${s.raceInfo ? renderRaceGuide() : ''}${stopGuide(s.place)}${legMarkup}</div></li>`;
+      return `<li class="timeline-item" id="stop-${escape(code)}">${number}<div class="stop-body"><div class="stop-info-grid"><div class="stop-details"><div class="stop-top"><span class="stop-time">${escape(schedule.format(day,timing.arrival))}</span><span class="time-label">${escape(timeLabel)}</span><span class="stop-name">${escape(p.name)}</span></div><p class="stop-meta">${escape(stopTiming(day,timing))}</p>${s.meetup ? `<p class="hours meetup">${escape(s.meetup)}</p>` : ''}${placeHours(p)}${koyoLine(s.place)}${s.note ? `<p class="stop-note">${escape(s.note)}</p>` : ''}<div class="stop-actions">${p.coord?locateButton(code,p.name):''}<a class="stop-link" href="${escape(mapSearch(p))}" target="_blank" rel="noopener noreferrer">景點位置 ↗</a>${p.website && p.website!==p.hoursSource ? `<a class="stop-link" href="${escape(p.website)}" target="_blank" rel="noopener noreferrer">營業資訊 ↗</a>` : ''}</div></div>${renderPhoto(s.place)}</div>${stopParking(day,group,s.place)}${s.pickup ? renderSimPickup() : ''}${s.raceInfo ? renderRaceGuide() : ''}${stopGuide(s.place)}${legMarkup}</div></li>`;
     }).join('');
   }
   const guidePhoto = (src,alt,caption,url=src) => `<figure class="travel-guide-image"><a href="${escape(url)}" target="_blank" rel="noopener noreferrer"><img src="${escape(src)}" alt="${escape(alt)}" loading="lazy"></a><figcaption>${escape(caption)}</figcaption></figure>`;
@@ -313,7 +327,7 @@
     return `<article class="optional-place-card" id="flex-${escape(d.id)}">
         <a href="${escape(d.website)}" target="_blank" rel="noopener noreferrer" aria-label="查看${escape(d.name)}官方資訊"><img src="${escape(d.photo)}" alt="${escape(d.alt)}" loading="lazy"></a>
         <div><div class="flex-card-head">${d.coord ? `<button class="flex-code" type="button" data-focus="${escape(key)}" aria-label="在地圖上標示 ${escape(item.code)} ${escape(d.name)}">${escape(item.code)}</button>` : `<span class="flex-code">${escape(item.code)}</span>`}<span class="flex-suggest">${escape(suggest)}</span></div>
-        <h3>${escape(d.name)}</h3>${hoursLine(d.hoursLabel)}${koyoLine(d.id)}${d.details ? `<p>${escape(d.details)}</p>` : ''}${d.note ? `<p>${escape(d.note)}</p>` : ''}${route}${alternative}${otherDays}<div class="flex-actions">${d.coord ? locateButton(key, d.name) : ''}${link(mapSearch(d), 'Google 地圖', 'text-link')}${link(d.website, '官方資訊', 'text-link')}</div>${d.parking ? renderParking(d.parking, true) : ''}${credit}</div>
+        <h3>${escape(d.name)}</h3>${placeHours(d,true)}${koyoLine(d.id)}${d.details ? `<p>${escape(d.details)}</p>` : ''}${d.note ? `<p>${escape(d.note)}</p>` : ''}${route}${alternative}${otherDays}<div class="flex-actions">${d.coord ? locateButton(key, d.name) : ''}${link(mapSearch(d), 'Google 地圖', 'text-link')}${d.website!==d.hoursSource ? link(d.website, '官方資訊', 'text-link') : ''}</div>${d.parking ? renderParking(d.parking, true) : ''}${credit}</div>
       </article>`;
   }
   // 彈性景點固定列在頁面最下方：不論選哪一天都看得到全部，依建議參訪日排序。
@@ -349,7 +363,6 @@
       return days.flatMap(day => (day.index === 3 ? ['friends','jiawei'] : ['friends']).flatMap(group =>
         (group === 'jiawei' ? day.alternate.stops : day.stops).map((stop, i) => stop.place === id && {key:stopCode(day,group,i), code:stopCode(day,group,i), color:routeStyle(day,group).color, text:`${day.date}（${day.weekday}）`}).filter(Boolean)));
     };
-    const uncovered = ids.filter(id => !koyo.spots[id].souda && !koyo.spots[id].report).map(id => koyo.spots[id].name);
     const rows = ids.map(id => {
       const spot = koyo.spots[id], now = koyoNow(id);
       const when = visits(id).map(v => `<span class="koyo-visit"><button class="koyo-code${v.flex ? ' is-flex' : ''}" type="button" style="--route-color:${v.color}" data-focus="${escape(v.key)}" aria-label="在地圖上標示 ${escape(v.code)} ${escape(spot.name)}">${escape(v.code)}</button>${escape(v.text)}</span>`).join('');
@@ -357,12 +370,12 @@
         ? `<p class="koyo-notes">${escape(spot.souda.notes)}</p><small>現場用語：${escape(now.ja)} · 往年見頃 ${escape(spot.souda.usual)}</small>`
         : `<small>官方用語：${escape(now.ja)} · 主要來源沒有收錄這一處</small>`;
       const differs = now.differs ? `<p class="koyo-differs">京都市官方 ${escape(koyo.official.updated)}已列為「${escape(koyo.levels[now.official].label)}」，和現場回報不同；現場照片是 ${escape(spot.souda.shot)} 拍的，請兩邊都看。</p>` : '';
-      const strip = spot.navi ? `<div class="koyo-history"><ol class="koyo-strip" aria-label="${escape(spot.name)}：京都市官方各次更新的紅葉狀況">${spot.navi.history.map((step, i) => `<li title="${escape(koyo.dates[i])} ${escape(koyo.levels[step].label)}"><span class="koyo-cell koyo-lv${step}" aria-hidden="true">${escape(koyo.levels[step].mark)}</span><small>${escape(koyo.dates[i])}</small><span class="sr-only">${escape(koyo.levels[step].label)}</span></li>`).join('')}</ol>${(spot.souda || spot.report) ? link(spot.navi.url, '京都市官方紀錄', 'text-link') : ''}</div>` : '';
-      return `<article class="koyo-row"><div class="koyo-name"><h3>${escape(spot.name)}</h3><div class="koyo-visits">${when}</div></div><div class="koyo-now"><div class="koyo-now-head">${koyoChip(id, '')}<span class="koyo-when">${escape(now.when)}</span></div>${detail}${differs}<div class="koyo-links">${link(now.url, now.linkText, 'text-link')}${spot.report?.statusUrl ? link(spot.report.statusUrl,'最新楓況紀錄','text-link') : ''}${spot.note ? `<small>${escape(spot.note)}</small>` : ''}</div></div>${strip}</article>`;
+      const strip = spot.navi ? `<div class="koyo-history"><ol class="koyo-strip" aria-label="${escape(spot.name)}：京都市官方各次更新的紅葉狀況">${spot.navi.history.map((step, i) => `<li title="${escape(koyo.dates[i])} ${escape(koyo.levels[step].label)}"><span class="koyo-cell koyo-lv${step}" aria-hidden="true">${escape(koyo.levels[step].mark)}</span><small>${escape(koyo.dates[i])}</small><span class="sr-only">${escape(koyo.levels[step].label)}</span></li>`).join('')}</ol></div>` : '';
+      return `<article class="koyo-row"><div class="koyo-name"><h3>${escape(spot.name)}</h3><div class="koyo-visits">${when}</div></div><div class="koyo-now"><div class="koyo-now-head">${koyoChip(id, '')}<span class="koyo-when">${escape(now.when)}</span></div>${detail}${differs}<div class="koyo-links">${koyoLinks(id,now,true)}${spot.note ? `<small>${escape(spot.note)}</small>` : ''}</div></div>${strip}</article>`;
     }).join('');
     const legend = Object.entries(koyo.levels).map(([step, level]) => `<span class="legend-item"><span class="koyo-cell koyo-lv${step}" aria-hidden="true">${escape(level.mark)}</span>${escape(level.label)}</span>`).join('');
-    host.innerHTML = `<div class="section-heading"><div><div class="kicker">MAPLE WATCH</div><h2 id="koyo-title">紅葉現況</h2><p>行程裡 ${ids.length} 個賞楓點目前的狀況，主要依 JR 東海「そうだ 京都、行こう。」的現場回報（${escape(koyo.main.updated)} 版，${escape(koyo.checked)} 查核），點「看現場照片」會直接打開該景點最新的實拍照片。<strong>這一頁不會自動更新</strong>，出發前請點連結看最新。</p></div></div>
-      <div class="koyo-card">${rows}<div class="koyo-legend" aria-label="色塊代表的紅葉狀況"><strong>每一處的色塊</strong>是京都市官方每週二、五更新的紀錄，一格一次，由左到右看變化：${legend}</div><p class="koyo-source">主要來源：${link(koyo.main.url, koyo.main.name, 'text-link')}（JR 東海，工作人員到現場拍照；照片版權屬該站，這裡只放連結）。${uncovered.length ? `${escape(uncovered.join('、'))}該站沒有收錄，改用京都市官方資料。` : ''}輔助來源：${link(koyo.official.url, koyo.official.name, 'text-link')}，${escape(koyo.official.updated)}更新，接下來是 ${escape(koyo.official.next.join('、'))}。</p></div>`;
+    host.innerHTML = `<div class="section-heading"><div><div class="kicker">MAPLE WATCH</div><h2 id="koyo-title">紅葉現況</h2><p>逐點查核 ${ids.length} 處，查核時間：<strong>${escape(koyo.checked)}（日本時間）</strong>。每處都列出最近可確認的回報；照片可能拍得更早。京都市的歷史色塊只列已公布的觀測。</p></div></div>
+      <div class="koyo-card">${rows}<div class="koyo-legend" aria-label="色塊代表的紅葉狀況"><strong>每一處的色塊</strong>是京都市官方每週二、五更新的紀錄，一格一次，由左到右看變化：${legend}</div><p class="koyo-source">實拍來源含 ${link(koyo.main.url, koyo.main.name, 'text-link')}、寺社與現場投稿；各處附原始連結。${link(koyo.official.url,koyo.official.name,'text-link')} 最近一期為 ${escape(koyo.official.updated)}，下次預定 ${escape(koyo.official.next[0])}。</p></div>`;
   }
 
   function renderDay(day) {
@@ -518,7 +531,7 @@
       const anchor = flex ? `#flex-${escape(p.id)}` : `#stop-${escape(s.code)}`;
       const lots = parking[flex ? p.parking : s.placeId];
       const detail = `<a href="${anchor}" data-detail>${flex ? '看景點說明' : '看這一站細節'} ↓</a>${lots ? ` · <a href="${anchor}" data-detail data-open-parking>停車場 ${lots.lots.length} 處與料金 ↓</a>` : ''}`;
-      return `<div class="map-popup-stop${s.key === state.focus ? ' is-focus' : ''}"><strong>${code} ${escape(p.name)}</strong><div class="popup-meta">${meta}</div>${s.meetup ? `<p class="hours meetup">${escape(s.meetup)}</p>` : ''}${flex ? hoursLine(p.hoursLabel) : hoursLine(p.hours, p.hoursLabel)}${koyo.spots[s.placeId] ? `<div class="popup-koyo">${koyoChip(s.placeId)} <small>${escape(koyoNow(s.placeId).when)}</small> ${link(koyoNow(s.placeId).url,koyoNow(s.placeId).linkText,'text-link')}</div>` : ''}<div class="popup-links"><a href="${escape(mapSearch(p))}" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a> · ${detail}</div></div>`;
+      return `<div class="map-popup-stop${s.key === state.focus ? ' is-focus' : ''}"><strong>${code} ${escape(p.name)}</strong><div class="popup-meta">${meta}</div>${s.meetup ? `<p class="hours meetup">${escape(s.meetup)}</p>` : ''}${placeHours(p,flex)}${koyo.spots[s.placeId] ? `<div class="popup-koyo">${koyoChip(s.placeId)} <small>${escape(koyoNow(s.placeId).when)}</small> ${koyoLinks(s.placeId,koyoNow(s.placeId))}</div>` : ''}<div class="popup-links"><a href="${escape(mapSearch(p))}" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a> · ${detail}</div></div>`;
     }).join('');
   }
   function clusterGroups(groups) {

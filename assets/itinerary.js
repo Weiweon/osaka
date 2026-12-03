@@ -33,12 +33,12 @@ window.TRIP_PLACES = {
  delta:{name:'鴨川三角洲',query:'鴨川デルタ 京都',coord:[35.0301227,135.7717415]},
  juso:{name:'淀川つつみ市 ミナモ十三 屋台村テイクアウト',query:'ミナモ十三 屋台村',coord:[34.7182828,135.4867807],approx:true,website:'https://minamo-juso.com/',hours:'多數攤位平日 14:00 或更晚開店'},
  umeda:{name:'大阪梅田（阪急）',query:'大阪梅田駅 阪急',coord:[34.7054194,135.4983721]},
- links:{name:'LINKS UMEDA',query:'LINKS UMEDA',coord:[34.7044504,135.4961926]},
- pokemonOsaka:{name:'寶可夢中心大阪店',query:'ポケモンセンターオーサカ 大阪市北区梅田3-1-1 ルクア サウス 13F',coord:[34.7018579,135.4964699],website:'https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/'},
- yodobashi:{name:'友都八喜相機多媒體 梅田店',query:'ヨドバシカメラ マルチメディア梅田',coord:[34.7044504,135.4961926],approx:true},
- lucua:{name:'LUCUA Osaka',query:'LUCUA Osaka',coord:[34.7027134,135.494765],approx:true},
+ links:{name:'LINKS UMEDA',query:'LINKS UMEDA',coord:[34.7044504,135.4961926],website:'https://links-umeda.jp/',hoursSource:'https://global.yodobashi/news/2199/',hoursLabel:'12/8（週二）營業時間',hours:'1–7 樓購物 10:00–21:00；B1 食品區 09:30–22:00，B1 美食橫丁 11:00–24:00；8 樓餐廳 11:00–23:00，最後點餐 22:30。個別店舖可能不同。'},
+ pokemonOsaka:{name:'寶可夢中心大阪店',query:'ポケモンセンターオーサカ 大阪市北区梅田3-1-1 ルクア サウス 13F',coord:[34.7018579,135.4964699],website:'https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/',hoursSource:'https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/',hoursLabel:'12/8（週二）營業時間',hours:'10:00–20:00（LUCUA SOUTH 13 樓）',entryGuide:{url:'https://www.lucua.jp/south-entry/',label:'12/8 樓層整理券・08:00 起領取'}},
+ yodobashi:{name:'友都八喜相機多媒體 梅田店',query:'ヨドバシカメラ マルチメディア梅田',coord:[34.7044504,135.4961926],approx:true,website:'https://www.yodobashi.com/ec/store/0081/',hoursSource:'https://global.yodobashi/stores/yodobashi_camera/umeda/',hoursLabel:'12/8（週二）營業時間',hours:'電器賣場 09:30–22:00。'},
+ lucua:{name:'LUCUA Osaka',query:'LUCUA Osaka',coord:[34.7027134,135.494765],approx:true,website:'https://www.lucua.jp/',hoursSource:'https://www.lucua.jp/zh-tw/information/',hoursLabel:'12/8（週二）營業時間',hours:'LUCUA、LUCUA 1100 購物 10:30–20:30；南館購物 10:00–20:00。餐飲一般 11:00–23:00，南館 14、16 樓至 22:00，個別店舖可能不同。'},
  omo:{name:'關西機場 OMO 酒店 by 星野集團',query:'OMO5関西空港 by 星野リゾート',coord:[34.4103473,135.3009275]},
- outlet:{name:'臨空城 Outlet',query:'りんくうプレミアムアウトレット',coord:[34.406291,135.2952273],website:'https://www.premiumoutlets.co.jp/rinku/information/info216.html',hours:'一般商店 20:00 關門'},
+ outlet:{name:'臨空城 Outlet',query:'りんくうプレミアムアウトレット',coord:[34.406291,135.2952273],website:'https://www.premiumoutlets.co.jp/rinku/information/info216.html',hoursSource:'https://www.premiumoutlets.co.jp/rinku/information/info216.html',hoursLabel:'12/8（週二）營業時間',hours:'購物、Main Side 1 樓與 Seaside 3 樓美食區 10:00–20:00；餐廳 11:00–21:00，部分咖啡店 09:30–20:00。最後點餐依各店。'},
  kyotoStation:{name:'京都站',query:'京都駅 新幹線',coord:[34.9861909,135.7600629]},
  nagoyaStation:{name:'名古屋站',query:'名古屋駅 新幹線',coord:[35.172602,136.882131]},
  tsurumai:{name:'JR 鶴舞站（公園口）',query:'JR 鶴舞駅 公園口 名古屋',coord:[35.15574,136.91679]},
@@ -59,7 +59,7 @@ window.TRIP_PLACES.nagoyaMeal = window.TRIP_NAGOYA_MEAL;
 const visit = (place, note='', timing={}) => ({place,note,...timing});
 const start = (place,note) => visit(place,note,{role:'start'});
 const end = (place,note) => visit(place,note,{role:'end'});
-const info = text => ({type:'info',text});
+const info = (text, guide) => ({type:'info',text,guide});
 const warning = text => ({type:'warning',text});
 const seaCoast = [
   visit('lawson','在宮津由良休息、補給。晚餐建議先準備，伊根兩間餐廳都較早收店。'),
@@ -119,10 +119,10 @@ window.TRIP_DAYS = [
     visit('kifune','停留 2 小時，包含往返停車處的步行。',{stay:120}),visit('shimogamo','先看河合社、樓門內，再走糺之森。車子留在西停車場。'),
     visit('delta','沿河散步後回下鴨神社西停車場取車。'),visit('juso','晚間營業情況依個別攤位。'),end('ikko','開車回京都住宿。')]},
   {index:5,date:'12/08',weekday:'二',start:'08:15',title:'梅田購物與臨空城還車',area:'京都 · 大阪梅田 · 泉佐野 · 臨空城',summary:'退房 → 大阪梅田 → LINKS → 寶可夢中心大阪 → 友都八喜 → LUCUA → 京都取車 → OMO → Toyota 泉佐野店 → Outlet',notes:[
-    info('08:15 出發前先辦好退房。經住宿同意可寄放行李，或預先收在車內遮蔽處；逛完梅田回京都一併取車、取行李。'),
+    info('08:00（日本時間）在飯店先上網領 LUCUA SOUTH 10–13 樓入場整理券，再辦退房、08:15 出發。有當天有效的指定店鋪整理券也可進樓層，無須重複領取。行李經住宿同意可寄放，或預先放進車內遮蔽處，逛完梅田再回來取。', window.TRIP_PLACES.pokemonOsaka.entryGuide),
     warning('按三間商場各逛一小時估算，約 17:17 到泉佐野店，較原訂單參考的 17:00 晚 17 分鐘。若訂單仍是 17:00，請把梅田購物提早約半小時結束，或先向泉佐野店確認延時。')
   ],stops:[start('ikko','辦好退房後出發，租車留京都。'),visit('umeda','抵達阪急大阪梅田站後，預留 5 分鐘辨認出口。',{stay:5}),
-    visit('links','多數商店 10:00 開門，抵達較早可先在周邊吃早餐。',{notBefore:'10:00'}),visit('pokemonOsaka','LUCUA SOUTH 13 樓，停留 30 分鐘。',{stay:30}),
+    visit('links','預計 09:32 到，可先逛已開門的 B1 食品區；10:00 上樓購物。',{notBefore:'10:00'}),visit('pokemonOsaka','LUCUA SOUTH 13 樓，停留 30 分鐘。12/8 館方公告樓層採網路整理券，叫號後依指示入場；若已過叫號，可到南館 14 樓入口出示樓層券。人潮疏散後可能改自由入場。',{stay:30}),
     visit('yodobashi'),visit('lucua','購物結束後走到 JR 大阪站回京都。'),visit('ikko','回原停車處領行李、取車。',{stay:10,role:'pickup'}),
     visit('omo','中途入住或寄放行李 30 分鐘。',{stay:30}),visit('rentalIzumisano','請直接到店交車，備好加油收據、車鑰匙及 ETC 卡，預留 20 分鐘驗車。',{stay:20}),
     visit('outlet','一般商店 20:00 關門，購物時間取 3 小時與實際剩餘營業時間的較短者。',{stay:180,closesAt:'20:00'}),end('omo','從 Outlet 步行回飯店。')]},
